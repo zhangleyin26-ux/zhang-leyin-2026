@@ -28,9 +28,14 @@
   clearPersistedPlayerState();
 
   const playerProject = JSON.parse(JSON.stringify(project));
-  const firstScene = playerProject.scenes[0];
-  playerProject.activeSceneId =
-    firstScene && firstScene.id ? firstScene.id : playerProject.activeSceneId;
+  // Preserve the project's configured entry scene (Scene 38). A refresh clears
+  // progress but must return to this same entry point, not to scenes[0].
+  const entrySceneId =
+    typeof playerProject.activeSceneId === "string" &&
+    playerProject.activeSceneId
+      ? playerProject.activeSceneId
+      : playerProject.scenes[0]?.id;
+  playerProject.activeSceneId = entrySceneId;
   playerProject.savedAt = 9_000_000_000_000_000;
   window.ORPHEUS_PLAYER_PROJECT = playerProject;
 

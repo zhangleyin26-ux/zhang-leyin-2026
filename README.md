@@ -31,8 +31,9 @@ GitHub Pages.
 
 ## Notes
 
-- The player always starts at the first scene. Page loads and refreshes clear the
-  editor autosave/IndexedDB state, so every run starts from the beginning.
+- The player always starts at the project's configured entry scene (Scene 38).
+  Page loads and refreshes clear the editor autosave/IndexedDB state, so every
+  run starts from that scene instead of restoring progress.
 - Ambient scene movement is disabled in the player and replaced with a static
   color grade plus an opacity pulse. This keeps the scene stable on large and
   fractional-DPI displays.
