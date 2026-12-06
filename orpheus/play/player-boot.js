@@ -6,7 +6,31 @@
     return;
   }
 
+  const resetStorageKey = "mijing-puzzle-editor-v1";
+  const resetDatabaseName = "mijing-puzzle-editor";
+
+  // The deployed player is intentionally stateless: every page load starts a
+  // fresh playthrough instead of restoring an editor autosave.
+  const clearPersistedPlayerState = () => {
+    try {
+      window.localStorage.removeItem(resetStorageKey);
+    } catch (error) {
+      console.warn("Unable to clear the player cache.", error);
+    }
+    try {
+      if (window.indexedDB) {
+        window.indexedDB.deleteDatabase(resetDatabaseName);
+      }
+    } catch (error) {
+      console.warn("Unable to clear the player database.", error);
+    }
+  };
+  clearPersistedPlayerState();
+
   const playerProject = JSON.parse(JSON.stringify(project));
+  const firstScene = playerProject.scenes[0];
+  playerProject.activeSceneId =
+    firstScene && firstScene.id ? firstScene.id : playerProject.activeSceneId;
   playerProject.savedAt = 9_000_000_000_000_000;
   window.ORPHEUS_PLAYER_PROJECT = playerProject;
 
@@ -93,4 +117,24 @@
   } catch (error) {
     console.warn("Unable to prepare the player project cache.", error);
   }
+
+  // The editor's unload autosave must not run in the deployed player. It writes
+  // a large project snapshot and would make refreshes slower and stateful.
+  window.addEventListener(
+    "beforeunload",
+    (event) => event.stopImmediatePropagation(),
+    true,
+  );
+
+  // A back/forward-cache restore should also behave like a fresh load.
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+      window.location.reload();
+    }
+  });
+  window.addEventListener("pagehide", () => {
+    try {
+      window.localStorage.removeItem(resetStorageKey);
+    } catch {}
+  });
 })();

@@ -31,6 +31,11 @@ GitHub Pages.
 
 ## Notes
 
+- The player always starts at the first scene. Page loads and refreshes clear the
+  editor autosave/IndexedDB state, so every run starts from the beginning.
+- Ambient scene movement is disabled in the player and replaced with a static
+  color grade plus an opacity pulse. This keeps the scene stable on large and
+  fractional-DPI displays.
 - All paths are relative, so the site also works from a subdirectory.
 - The Orpheus prototype keeps its own `assets/` and `data/` folders under
   `orpheus/play/`.

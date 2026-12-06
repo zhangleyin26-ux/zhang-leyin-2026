@@ -1,0 +1,34 @@
+/*
+ * Keep the full-screen scene optically stable on displays with different
+ * resolutions and browser/OS scale factors. The old ambient layer animated
+ * scale, rotation and stepped transforms, which read as violent shaking on
+ * large or fractional-DPI screens.
+ */
+html.orpheus-player .stage.is-motion-preview .stage-background {
+  animation: none !important;
+  transform: none !important;
+  filter: contrast(1.16) saturate(0.81) sepia(0.08) brightness(0.94);
+  will-change: auto;
+}
+
+html.orpheus-player .stage.is-motion-preview .stage-motion-layer {
+  animation: player-motion-layer-pulse 9s ease-in-out infinite !important;
+  transform: none !important;
+  opacity: 0.22;
+}
+
+html.orpheus-player .stage.is-motion-preview::before,
+html.orpheus-player .stage.is-motion-preview::after {
+  animation: none !important;
+}
+
+@keyframes player-motion-layer-pulse {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+
+  50% {
+    opacity: 0.28;
+  }
+}
