@@ -3,6 +3,11 @@
 Personal portfolio site for Zhang Leyin: game design, level design, real-time
 narrative, illustration and the playable *Orpheus* web case study.
 
+## Live
+
+- Cloudflare Pages: <https://zhang-leyin-2026.pages.dev/>
+- GitHub Pages: <https://zhangleyin26-ux.github.io/zhang-leyin-2026/>
+
 ## Pages
 
 - `/` — portfolio homepage (Chinese / English)
