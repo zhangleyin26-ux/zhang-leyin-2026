@@ -1,0 +1,73 @@
+html.orpheus-player,
+html.orpheus-player body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--canvas);
+}
+
+html.orpheus-player body {
+  overscroll-behavior: none;
+}
+
+html.orpheus-player .topbar,
+html.orpheus-player .left-panel,
+html.orpheus-player .inspector,
+html.orpheus-player .editor-toolbar,
+html.orpheus-player .statusbar,
+html.orpheus-player .viewport-overlay-left,
+html.orpheus-player .viewport-overlay-help,
+html.orpheus-player .viewport-pointer-readout,
+html.orpheus-player .mobile-inspector-button,
+html.orpheus-player .collapsed-inspector-button,
+html.orpheus-player .panel-scrim,
+html.orpheus-player .drag-overlay {
+  display: none !important;
+}
+
+html.orpheus-player .app-shell {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+}
+
+html.orpheus-player .workspace {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+html.orpheus-player .stage-region {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--canvas);
+}
+
+html.orpheus-player .canvas-viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  width: 100%;
+  height: 100dvh;
+  padding: clamp(12px, 2vw, 28px);
+  overflow: hidden;
+}
+
+html.orpheus-player .stage {
+  flex: 0 0 auto;
+}
+
+html.orpheus-player .preview-label,
+html.orpheus-player .stage .hotspot-label {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  html.orpheus-player .canvas-viewport {
+    padding: 24px;
+  }
+}

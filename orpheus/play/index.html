@@ -1,0 +1,2001 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="为网页点击式解谜游戏制作场景、热点、图片、像素块、文字、全局 UI、背包、对话树和交互数据的可视化编辑器。"
+    />
+    <title>俄耳甫斯 | Orpheus</title>
+    <script>
+      document.documentElement.classList.add("orpheus-player");
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%23236fa8'/%3E%3Cpath d='M6 6h5v5H6zm7 0h5v5h-5zM6 13h5v5H6zm7 0h5v5h-5z' fill='white'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/chang-ban-dian-song-monospaced-12px-square.woff2?v=3"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/ren-ou-fang-song-16-17px-square.woff2?v=1"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./editor-theme.css" />
+    <link rel="stylesheet" href="./player-mode.css" />
+  </head>
+  <body>
+    <svg class="svg-defs" aria-hidden="true">
+      <symbol id="icon-mark" viewBox="0 0 24 24">
+        <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
+        <path d="M10 7h4M7 10v4M17 10v4M10 17h4" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+        <path d="M12 19V5m0 0-6 6m6-6 6 6" />
+      </symbol>
+      <symbol id="icon-arrow-down" viewBox="0 0 24 24">
+        <path d="M12 5v14m0 0-6-6m6 6 6-6" />
+      </symbol>
+      <symbol id="icon-upload" viewBox="0 0 24 24">
+        <path d="M12 16V4m0 0L7 9m5-5 5 5M5 15v4h14v-4" />
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14" />
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24">
+        <path d="m8 5 11 7-11 7V5Z" />
+      </symbol>
+      <symbol id="icon-stop" viewBox="0 0 24 24">
+        <path d="M7 7h10v10H7z" />
+      </symbol>
+      <symbol id="icon-cursor" viewBox="0 0 24 24">
+        <path d="m5 3 13 9-6 1.5L9 20 5 3Z" />
+      </symbol>
+      <symbol id="icon-frame" viewBox="0 0 24 24">
+        <path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" />
+        <path d="M8 8h8v8H8z" />
+      </symbol>
+      <symbol id="icon-pixel-triangle" viewBox="0 0 24 24">
+        <path d="M12 3v3H9v3H6v3H3v9h18v-9h-3v-3h-3V6h-3V3Z" />
+      </symbol>
+      <symbol id="icon-rotate" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+        <path d="M21 3v6h-6" />
+      </symbol>
+      <symbol id="icon-text" viewBox="0 0 24 24">
+        <path d="M5 5h14M12 5v14M8 19h8" />
+      </symbol>
+      <symbol id="icon-backpack" viewBox="0 0 24 24">
+        <path d="M8 8V6a4 4 0 0 1 8 0v2M5 8h14v12H5z" />
+        <path d="M9 12h6M9 16h6" />
+      </symbol>
+      <symbol id="icon-backpack-pixel" viewBox="0 0 16 16">
+        <g fill="currentColor">
+          <rect x="6" y="1" width="4" height="1" />
+          <rect x="5" y="2" width="6" height="1" />
+          <rect x="3" y="4" width="10" height="11" />
+          <rect x="2" y="6" width="1" height="7" />
+          <rect x="13" y="6" width="1" height="7" />
+        </g>
+        <g fill="#000" opacity=".3">
+          <rect x="4" y="5" width="8" height="1" />
+          <rect x="7" y="7" width="2" height="2" />
+          <rect x="5" y="11" width="6" height="1" />
+        </g>
+        <rect x="5" y="4" width="5" height="1" fill="#fff" opacity=".2" />
+      </symbol>
+      <symbol id="icon-dialogue" viewBox="0 0 24 24">
+        <path d="M4 5h16v11H9l-5 4V5Z" />
+        <path d="M8 9h8M8 12h5" />
+      </symbol>
+      <symbol id="icon-audio" viewBox="0 0 24 24">
+        <path d="M9 18V6l10-2v12" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="16" cy="16" r="3" />
+      </symbol>
+      <symbol id="icon-assets" viewBox="0 0 24 24">
+        <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
+      </symbol>
+      <symbol id="icon-layout" viewBox="0 0 24 24">
+        <path d="M4 4h16v16H4zM4 9h16M9 9v11" />
+      </symbol>
+      <symbol id="icon-eye" viewBox="0 0 24 24">
+        <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+        <circle cx="12" cy="12" r="2.5" />
+      </symbol>
+      <symbol id="icon-eye-off" viewBox="0 0 24 24">
+        <path d="m3 3 18 18M10.6 6.2A10.6 10.6 0 0 1 12 6c6 0 9.5 6 9.5 6a15 15 0 0 1-2.1 2.8M6.2 6.2C3.8 8 2.5 12 2.5 12s3.5 6 9.5 6a10 10 0 0 0 4.4-1" />
+        <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+      </symbol>
+      <symbol id="icon-motion" viewBox="0 0 24 24">
+        <path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8a2 2 0 1 1-2 2" />
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24">
+        <path d="M8 8h11v12H8zM5 4h11v4M5 4v12h3" />
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5" />
+      </symbol>
+      <symbol id="icon-image" viewBox="0 0 24 24">
+        <path d="M4 5h16v14H4zM8 10h.01M4 16l5-4 3 3 2-2 6 5" />
+      </symbol>
+      <symbol id="icon-hand" viewBox="0 0 24 24">
+        <path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8" />
+        <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+      </symbol>
+      <symbol id="icon-video" viewBox="0 0 24 24">
+        <path d="M4 6h16v12H4zM10 9l5 3-5 3Z" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="icon-sliders" viewBox="0 0 24 24">
+        <path d="M4 7h8M16 7h4M4 17h4M12 17h8" />
+        <circle cx="14" cy="7" r="2" />
+        <circle cx="10" cy="17" r="2" />
+      </symbol>
+      <symbol id="icon-dots" viewBox="0 0 24 24">
+        <circle cx="5" cy="12" r="1" />
+        <circle cx="12" cy="12" r="1" />
+        <circle cx="19" cy="12" r="1" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand" aria-label="谜境编辑器">
+          <span class="brand-mark">
+            <svg><use href="#icon-mark"></use></svg>
+          </span>
+          <span class="brand-name">谜境</span>
+        </div>
+
+        <nav class="editor-menu-bar" aria-label="编辑器菜单">
+          <div class="editor-menu">
+            <button
+              class="editor-menu-trigger"
+              type="button"
+              data-menu-trigger="file"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              文件
+            </button>
+            <div class="editor-menu-popover" data-menu-panel="file" hidden>
+              <button type="button" data-menu-command="new-project">新建项目</button>
+              <button type="button" data-menu-command="import-project">导入项目</button>
+              <button type="button" data-menu-command="export-project">导出项目</button>
+            </div>
+          </div>
+          <div class="editor-menu">
+            <button
+              class="editor-menu-trigger"
+              type="button"
+              data-menu-trigger="edit"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              编辑
+            </button>
+            <div class="editor-menu-popover" data-menu-panel="edit" hidden>
+              <button type="button" data-menu-command="duplicate-object">复制选中对象</button>
+              <button type="button" data-menu-command="delete-object">删除选中对象</button>
+            </div>
+          </div>
+          <div class="editor-menu">
+            <button
+              class="editor-menu-trigger"
+              type="button"
+              data-menu-trigger="view"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              视图
+            </button>
+            <div class="editor-menu-popover" data-menu-panel="view" hidden>
+              <button type="button" data-menu-command="fit-view">适配视口 <kbd>Ctrl+0</kbd></button>
+              <button type="button" data-menu-command="zoom-in">放大 <kbd>Ctrl++</kbd></button>
+              <button type="button" data-menu-command="zoom-out">缩小 <kbd>Ctrl+-</kbd></button>
+              <button type="button" data-menu-command="toggle-labels">显示/隐藏标签</button>
+            </div>
+          </div>
+          <div class="editor-menu">
+            <button
+              class="editor-menu-trigger"
+              type="button"
+              data-menu-trigger="play"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              运行
+            </button>
+            <div class="editor-menu-popover" data-menu-panel="play" hidden>
+              <button type="button" data-menu-command="toggle-preview">开始/退出试玩 <kbd>Esc</kbd></button>
+            </div>
+          </div>
+        </nav>
+
+        <label class="project-name-field">
+          <span>项目</span>
+          <input
+            id="projectNameInput"
+            type="text"
+            value="未命名解谜项目"
+            maxlength="60"
+            aria-label="项目名称"
+          />
+        </label>
+
+        <div class="top-actions">
+          <button id="newProjectBtn" class="button button-quiet" type="button" title="新建项目">
+            <svg><use href="#icon-plus"></use></svg>
+            <span>新建</span>
+          </button>
+          <button id="importProjectBtn" class="button button-quiet" type="button" title="导入项目 JSON">
+            <svg><use href="#icon-upload"></use></svg>
+            <span>导入</span>
+          </button>
+          <button id="exportProjectBtn" class="button button-quiet" type="button" title="导出项目 JSON">
+            <svg><use href="#icon-download"></use></svg>
+            <span>导出</span>
+          </button>
+          <button
+            id="openBackpackBtn"
+            class="button button-quiet"
+            type="button"
+            title="管理背包物品"
+          >
+            <svg><use href="#icon-backpack"></use></svg>
+            <span>背包</span>
+          </button>
+          <button
+            id="openDialogueBtn"
+            class="button button-quiet"
+            type="button"
+            title="管理对话树"
+          >
+            <svg><use href="#icon-dialogue"></use></svg>
+            <span>对话</span>
+          </button>
+          <button
+            id="openAudioBtn"
+            class="button button-quiet"
+            type="button"
+            title="管理音乐、配音和音效"
+          >
+            <svg><use href="#icon-audio"></use></svg>
+            <span>音频</span>
+          </button>
+          <button
+            id="openAssetLibraryBtn"
+            class="button button-quiet"
+            type="button"
+            title="打开 RPG UI 素材库"
+          >
+            <svg><use href="#icon-assets"></use></svg>
+            <span>素材</span>
+          </button>
+          <button
+            id="openUiStudioBtn"
+            class="button button-quiet"
+            type="button"
+            title="编辑全局游戏 UI"
+          >
+            <svg><use href="#icon-layout"></use></svg>
+            <span>UI</span>
+          </button>
+          <button id="previewBtn" class="button button-preview" type="button" title="进入试玩模式">
+            <svg><use id="previewIconUse" href="#icon-play"></use></svg>
+            <span id="previewBtnLabel">试玩</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="left-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="panel-kicker">项目结构</span>
+              <h2>场景</h2>
+            </div>
+            <span id="sceneCountLabel" class="count-badge">1</span>
+          </div>
+
+          <div id="sceneList" class="scene-list" aria-label="场景列表"></div>
+
+          <button id="addSceneBtn" class="button add-scene-button" type="button">
+            <svg><use href="#icon-plus"></use></svg>
+            <span>添加场景</span>
+          </button>
+
+          <div class="left-footer">
+            <span>项目格式</span>
+            <strong>JSON · v7</strong>
+          </div>
+        </aside>
+
+        <section class="stage-region" id="stageRegion" aria-label="场景画布">
+          <div class="editor-toolbar">
+            <div class="tool-group" role="group" aria-label="编辑工具">
+              <button
+                id="selectToolBtn"
+                class="icon-button tool-button is-active"
+                type="button"
+                data-tool="select"
+                aria-label="选择工具"
+                title="选择工具 (V)"
+              >
+                <svg><use href="#icon-cursor"></use></svg>
+              </button>
+              <button
+                id="drawToolBtn"
+                class="icon-button tool-button"
+                type="button"
+                data-tool="draw"
+                aria-label="框选热点"
+                title="框选热点 (F)"
+              >
+                <svg><use href="#icon-frame"></use></svg>
+              </button>
+              <button
+                id="triangleToolBtn"
+                class="icon-button tool-button"
+                type="button"
+                data-tool="triangle"
+                aria-label="放置方向键像素块"
+                title="放置方向键像素块 (T)"
+              >
+                <svg><use href="#icon-pixel-triangle"></use></svg>
+              </button>
+              <button
+                id="textToolBtn"
+                class="icon-button tool-button"
+                type="button"
+                data-tool="text"
+                aria-label="放置文字描述"
+                title="放置文字描述 (X)"
+              >
+                <svg><use href="#icon-text"></use></svg>
+              </button>
+              <button
+                id="imageToolBtn"
+                class="icon-button tool-button"
+                type="button"
+                data-tool="image"
+                aria-label="放置图片热点"
+                title="放置图片热点 (I)"
+              >
+                <svg><use href="#icon-image"></use></svg>
+              </button>
+              <button
+                id="pickupToolBtn"
+                class="icon-button tool-button"
+                type="button"
+                aria-label="创建拾取热点"
+                title="创建拾取热点 (P)"
+              >
+                <svg><use href="#icon-hand"></use></svg>
+              </button>
+              <button
+                id="sfxVolumeToolBtn"
+                class="icon-button tool-button"
+                type="button"
+                data-tool="audio-sfx"
+                aria-label="放置音效音量文字"
+                title="放置音效音量文字"
+              >
+                <svg><use href="#icon-sliders"></use></svg>
+              </button>
+              <button
+                id="musicVolumeToolBtn"
+                class="icon-button tool-button"
+                type="button"
+                data-tool="audio-music"
+                aria-label="放置音乐音量文字"
+                title="放置音乐音量文字"
+              >
+                <svg><use href="#icon-audio"></use></svg>
+              </button>
+            </div>
+
+            <span class="toolbar-rule" aria-hidden="true"></span>
+
+            <button
+              id="labelToggleBtn"
+              class="icon-button is-active"
+              type="button"
+              aria-pressed="true"
+              aria-label="显示对象标签"
+              title="显示对象标签"
+            >
+              <svg><use id="labelToggleIcon" href="#icon-eye"></use></svg>
+            </button>
+            <button
+              id="invisibleToggleBtn"
+              class="icon-button"
+              type="button"
+              aria-pressed="false"
+              aria-label="显示隐形热点"
+              title="显示隐形热点"
+              hidden
+            >
+              <svg><use id="invisibleToggleIcon" href="#icon-eye-off"></use></svg>
+            </button>
+            <button
+              id="motionToggleBtn"
+              class="icon-button"
+              type="button"
+              aria-pressed="false"
+              aria-label="预览动态背景"
+              title="预览动态背景"
+            >
+              <svg><use href="#icon-motion"></use></svg>
+            </button>
+            <button
+              id="replaceSceneImageBtn"
+              class="icon-button"
+              type="button"
+              aria-label="替换当前场景图片"
+              title="替换当前场景图片"
+            >
+              <svg><use href="#icon-upload"></use></svg>
+            </button>
+
+            <div class="toolbar-spacer"></div>
+            <span id="toolHint" class="toolbar-note">在画布上拖拽框选热点或放置像素块</span>
+            <div class="viewport-tools" role="group" aria-label="视口控制">
+              <button
+                id="fitViewBtn"
+                class="icon-button viewport-button"
+                type="button"
+                aria-label="适配视口"
+                title="适配视口 (Ctrl+0)"
+              >
+                <svg><use href="#icon-frame"></use></svg>
+              </button>
+              <button
+                id="zoomOutBtn"
+                class="icon-button viewport-button viewport-step"
+                type="button"
+                aria-label="缩小视图"
+                title="缩小视图"
+              >
+                <span aria-hidden="true">&minus;</span>
+              </button>
+              <button
+                id="zoomResetBtn"
+                class="viewport-zoom-readout"
+                type="button"
+                aria-label="重置视图缩放"
+                title="重置视图缩放"
+              >
+                <span id="zoomReadout">100%</span>
+              </button>
+              <button
+                id="zoomInBtn"
+                class="icon-button viewport-button viewport-step"
+                type="button"
+                aria-label="放大视图"
+                title="放大视图"
+              >
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
+            <button
+              id="openInspectorBtn"
+              class="icon-button mobile-inspector-button"
+              type="button"
+              aria-label="打开设置面板"
+              title="打开设置面板"
+            >
+              <svg><use href="#icon-sliders"></use></svg>
+            </button>
+          </div>
+
+          <div id="canvasViewport" class="canvas-viewport">
+            <div class="viewport-overlay-left" aria-hidden="true">
+              <span class="viewport-axis-badge">2D</span>
+              <span>场景视口</span>
+            </div>
+            <div class="viewport-overlay-help" aria-hidden="true">
+              中键平移 · 滚轮缩放 · Space+左键平移
+            </div>
+            <div id="viewportPointerReadout" class="viewport-pointer-readout" aria-hidden="true">
+              X 0.0 · Y 0.0
+            </div>
+            <div id="stage" class="stage">
+              <img id="bgImage" class="stage-background" alt="" draggable="false" />
+              <video
+                id="bgVideo"
+                class="stage-video"
+                muted
+                loop
+                playsinline
+                disablepictureinpicture
+                preload="metadata"
+                aria-hidden="true"
+                hidden
+              ></video>
+              <img
+                id="bgMotionImage"
+                class="stage-motion-layer"
+                alt=""
+                draggable="false"
+                hidden
+              />
+              <div id="hotspotLayer" class="hotspot-layer"></div>
+              <div id="globalUiLayer" class="global-ui-layer"></div>
+              <div id="drawGhost" class="draw-ghost" hidden></div>
+
+              <div id="emptyStage" class="empty-stage">
+                <div class="empty-stage-icon">
+                  <svg><use href="#icon-image"></use></svg>
+                </div>
+                <strong>拖入一张场景背景图</strong>
+                <span>PNG / JPG / WEBP</span>
+                <button id="emptyUploadBtn" class="button button-primary" type="button">
+                  <svg><use href="#icon-upload"></use></svg>
+                  <span>选择图片</span>
+                </button>
+              </div>
+
+              <div id="previewHud" class="preview-hud" hidden>
+                <div class="preview-label">
+                  <span class="preview-dot"></span>
+                  试玩
+                </div>
+                <div class="preview-hud-tools">
+                  <div class="preview-backpack-wrap">
+                    <button
+                      id="previewBackpackBtn"
+                      class="preview-backpack-button"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="previewBackpackPanel"
+                    >
+                      <svg class="pixel-backpack-icon">
+                        <use href="#icon-backpack-pixel"></use>
+                      </svg>
+                      <span>背包</span>
+                      <strong id="previewBackpackCount">0</strong>
+                    </button>
+                    <div id="previewBackpackPanel" class="preview-inventory" hidden>
+                      <div class="preview-inventory-heading">
+                        <strong>背包</strong>
+                        <button
+                          id="previewBackpackCloseBtn"
+                          class="preview-icon-button"
+                          type="button"
+                          aria-label="关闭背包"
+                          title="关闭背包"
+                        >
+                          <svg><use href="#icon-close"></use></svg>
+                        </button>
+                      </div>
+                      <div id="previewInventoryGrid" class="preview-inventory-grid"></div>
+                      <div id="previewInventoryEmpty" class="preview-inventory-empty">
+                        背包还是空的
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div id="previewHeldItem" class="preview-held-item" hidden>
+                  <span id="previewHeldItemSwatch" class="held-item-swatch">物</span>
+                  <span>
+                    <small>手持物品</small>
+                    <strong id="previewHeldItemName"></strong>
+                  </span>
+                  <button
+                    id="clearHeldItemBtn"
+                    class="preview-icon-button"
+                    type="button"
+                    aria-label="放回背包"
+                    title="放回背包"
+                  >
+                    <svg><use href="#icon-close"></use></svg>
+                  </button>
+                </div>
+                <div id="previewMessage" class="preview-message" hidden></div>
+              </div>
+
+              <div
+                id="previewDialogue"
+                class="preview-dialogue"
+                role="dialog"
+                aria-live="polite"
+                hidden
+              >
+                <div class="preview-dialogue-heading">
+                  <strong id="previewDialogueSpeaker">对话</strong>
+                  <button
+                    id="closePreviewDialogueBtn"
+                    class="preview-icon-button"
+                    type="button"
+                    aria-label="结束对话"
+                    title="结束对话"
+                  >
+                    <svg><use href="#icon-close"></use></svg>
+                  </button>
+                </div>
+                <div id="previewDialogueText" class="preview-dialogue-text"></div>
+                <div id="previewDialogueOptions" class="preview-dialogue-options"></div>
+              </div>
+              <img
+                id="previewDialoguePortrait"
+                class="preview-dialogue-portrait"
+                alt=""
+                draggable="false"
+                hidden
+              />
+            </div>
+          </div>
+
+          <div class="statusbar">
+            <div class="status-scene">
+              <span id="statusSceneName">场景 1</span>
+              <span id="statusMeta">尚未添加背景图</span>
+            </div>
+            <div class="status-view">
+              <span class="status-mode-chip">2D</span>
+              <span id="statusZoomLabel">100%</span>
+              <span class="status-divider" aria-hidden="true"></span>
+              <span>编辑器</span>
+            </div>
+            <div class="status-save">
+              <span id="saveDot" class="save-dot"></span>
+              <span id="saveStateLabel">已保存</span>
+            </div>
+          </div>
+        </section>
+
+        <aside id="inspector" class="inspector" aria-label="属性面板">
+          <button
+            id="collapsedInspectorBtn"
+            class="collapsed-inspector-button"
+            type="button"
+            aria-label="展开属性面板"
+            title="展开属性面板"
+          >
+            <svg><use href="#icon-sliders"></use></svg>
+            <span>属性</span>
+          </button>
+          <div class="panel-heading inspector-heading">
+            <div>
+              <span class="panel-kicker">Details</span>
+              <h2 id="inspectorTitle">场景设置</h2>
+            </div>
+            <button
+              id="closeInspectorBtn"
+              class="icon-button inspector-close-button"
+              type="button"
+              aria-label="关闭设置面板"
+              title="关闭设置面板"
+            >
+              <svg><use href="#icon-close"></use></svg>
+            </button>
+          </div>
+
+          <div id="sceneInspector" class="inspector-content">
+            <section class="inspector-section">
+              <label class="field">
+                <span>场景名称</span>
+                <input id="sceneNameInput" type="text" maxlength="60" />
+              </label>
+              <div class="scene-id-row">
+                <span>场景 ID</span>
+                <code id="sceneIdLabel">scene</code>
+              </div>
+            </section>
+
+            <section class="inspector-section">
+              <div class="section-label">背景图片</div>
+              <div id="backgroundMeta" class="image-meta">尚未上传</div>
+              <div class="button-row">
+                <button id="replaceBackgroundBtn" class="button button-primary" type="button">
+                  <svg><use href="#icon-upload"></use></svg>
+                  <span>上传图片</span>
+                </button>
+                <button id="removeBackgroundBtn" class="button button-quiet" type="button">
+                  移除
+                </button>
+              </div>
+            </section>
+
+            <section class="inspector-section">
+              <div class="section-label">背景视频</div>
+              <div id="videoMeta" class="image-meta">尚未设置</div>
+              <div class="button-row">
+                <button id="replaceVideoBtn" class="button button-secondary" type="button">
+                  <svg><use href="#icon-video"></use></svg>
+                  <span>上传视频</span>
+                </button>
+                <button id="removeVideoBtn" class="button button-quiet" type="button">
+                  移除
+                </button>
+              </div>
+              <label class="checkbox-field">
+                <input id="sceneVideoLoopToggle" type="checkbox" checked />
+                <span>循环播放</span>
+              </label>
+            </section>
+
+            <section class="inspector-section">
+              <div class="section-label">背景音乐</div>
+              <label class="field">
+                <span>音乐</span>
+                <select id="sceneMusicSelect">
+                  <option value="">不播放音乐</option>
+                </select>
+              </label>
+              <div class="field-grid">
+                <label class="field">
+                  <span>音量（%）</span>
+                  <input
+                    id="sceneMusicVolumeInput"
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="5"
+                  />
+                </label>
+                <label class="checkbox-field scene-music-loop">
+                  <input id="sceneMusicLoopToggle" type="checkbox" />
+                  <span>循环播放</span>
+                </label>
+              </div>
+              <div class="button-row scene-music-actions">
+                <button
+                  id="uploadSceneMusicBtn"
+                  class="button button-primary"
+                  type="button"
+                >
+                  <svg><use href="#icon-upload"></use></svg>
+                  <span>上传并应用音乐</span>
+                </button>
+                <button
+                  id="openSceneAudioManagerBtn"
+                  class="button button-quiet"
+                  type="button"
+                >
+                  管理音频
+                </button>
+              </div>
+            </section>
+
+            <section class="inspector-section">
+              <div class="section-label">场景操作</div>
+              <div class="button-stack">
+                <button id="duplicateSceneBtn" class="button button-secondary" type="button">
+                  <svg><use href="#icon-copy"></use></svg>
+                  <span>复制当前场景</span>
+                </button>
+                <button id="deleteSceneBtn" class="button button-danger-quiet" type="button">
+                  <svg><use href="#icon-trash"></use></svg>
+                  <span>删除当前场景</span>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <div id="hotspotInspector" class="inspector-content" hidden>
+            <section class="inspector-section">
+              <div class="selected-type-line">
+                <div class="selected-badges">
+                  <span id="hotspotShapeBadge" class="shape-badge">矩形热点</span>
+                  <span id="hotspotTypeBadge" class="type-badge type-inspect">查看</span>
+                </div>
+                <code id="hotspotIdLabel">hotspot</code>
+              </div>
+
+              <label class="field">
+                <span>对象形状</span>
+                <select id="hotspotShapeSelect">
+                  <option value="rect">矩形热点</option>
+                  <option value="triangle">方向键像素块</option>
+                  <option value="text">像素文字</option>
+                  <option value="image">图片热点</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span id="hotspotNameFieldLabel">热点名称</span>
+                <input id="hotspotNameInput" type="text" maxlength="80" />
+              </label>
+
+              <label id="hotspotInteractionHintField" class="checkbox-field">
+                <input id="hotspotInteractionHintToggle" type="checkbox" />
+                <span>显示发光感叹号提示</span>
+              </label>
+
+              <label class="field">
+                <span>交互类型</span>
+                <select id="hotspotTypeSelect">
+                  <option value="inspect">查看</option>
+                  <option value="pickup">拾取</option>
+                  <option value="use">使用</option>
+                  <option value="transition">切换场景</option>
+                  <option value="combine">组合</option>
+                  <option value="audio-sfx">音效音量</option>
+                  <option value="audio-music">音乐音量</option>
+                </select>
+              </label>
+
+              <div id="hotspotInvisibleField" hidden>
+                <label class="checkbox-field">
+                  <input id="hotspotInvisibleToggle" type="checkbox" />
+                  <span>完全隐形（仍可点击）</span>
+                </label>
+                <small class="field-help">
+                  编辑器和试玩时都不显示。需要调整时，使用工具栏的“显示隐形热点”。
+                </small>
+              </div>
+            </section>
+
+            <section id="hotspotActivationSettings" class="inspector-section">
+              <div class="section-label">特殊激活</div>
+              <label class="checkbox-field">
+                <input id="hotspotConcealedToggle" type="checkbox" />
+                <span>初始隐身，激活后显现</span>
+              </label>
+              <label class="checkbox-field">
+                <input id="hotspotRequireMinMusicToggle" type="checkbox" />
+                <span>需要音乐音量为 0%</span>
+              </label>
+              <small class="field-help">
+                试玩时先点击热点，再把音乐降到最低即可激活；也可以先调低音乐再点击。
+              </small>
+            </section>
+
+            <section id="hotspotPickupSettings" class="inspector-section" hidden>
+              <div class="section-label">拾取物信息</div>
+              <label class="field">
+                <span>物体描述</span>
+                <textarea
+                  id="hotspotPickupDescriptionInput"
+                  rows="4"
+                  maxlength="500"
+                  placeholder="例如：边缘已经磨损的黄铜钥匙，似乎能打开某扇旧门。"
+                ></textarea>
+              </label>
+              <small class="field-help">
+                描述会同步到对应的背包物品，并在试玩背包中显示。
+              </small>
+            </section>
+
+            <section id="hotspotTextSettings" class="inspector-section" hidden>
+              <label class="field">
+                <span>文字内容</span>
+                <textarea
+                  id="hotspotTextInput"
+                  rows="4"
+                  maxlength="2000"
+                  placeholder="输入场景中的文字内容"
+                ></textarea>
+              </label>
+
+              <label class="field">
+                <span>字体</span>
+                <select id="hotspotFontFamilySelect">
+                  <option value="pixel">像素等宽</option>
+                  <option value="tinyrpg" style="font-family: 'TinyRpgNecroRomance'">Tiny RPG 像素 16</option>
+                  <option value="changban" style="font-family: 'ChangBanDianSong'">长坂点宋 12</option>
+                  <option value="renou" style="font-family: 'RenOuFangSong'">人偶仿宋 16–17</option>
+                  <option value="sans">现代黑体</option>
+                  <option value="serif">宋体衬线</option>
+                  <option value="hand">手写楷体</option>
+                </select>
+              </label>
+
+              <div class="field">
+                <span>字号</span>
+                <div class="rotation-control">
+                  <input
+                    id="hotspotFontSizeRange"
+                    class="rotation-range"
+                    type="range"
+                    min="8"
+                    max="96"
+                    step="1"
+                    aria-label="文字字号"
+                  />
+                  <span class="rotation-value">
+                    <input
+                      id="hotspotFontSizeInput"
+                      type="number"
+                      min="8"
+                      max="96"
+                      step="1"
+                      aria-label="文字字号数值"
+                    />
+                    <span>px</span>
+                  </span>
+                </div>
+              </div>
+
+              <label class="field">
+                <span>字重</span>
+                <select id="hotspotFontWeightSelect">
+                  <option value="400">常规</option>
+                  <option value="600">半粗</option>
+                  <option value="700">粗体</option>
+                </select>
+              </label>
+
+              <div class="field-grid">
+                <label class="field">
+                  <span>行距</span>
+                  <input
+                    id="hotspotLineHeightInput"
+                    type="number"
+                    min="0.9"
+                    max="2.4"
+                    step="0.05"
+                  />
+                </label>
+                <label class="field">
+                  <span>字间距</span>
+                  <input
+                    id="hotspotLetterSpacingInput"
+                    type="number"
+                    min="-2"
+                    max="12"
+                    step="0.5"
+                  />
+                </label>
+              </div>
+
+              <div class="field-grid">
+                <label class="field">
+                  <span>文字颜色</span>
+                  <input id="hotspotTextColorInput" type="color" value="#ffffff" />
+                </label>
+                <label class="field">
+                  <span>对齐</span>
+                  <select id="hotspotTextAlignSelect">
+                    <option value="left">左对齐</option>
+                    <option value="center">居中</option>
+                    <option value="right">右对齐</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="checkbox-field">
+                <input id="hotspotFadeInToggle" type="checkbox" />
+                <span>试玩时缓缓淡入</span>
+              </label>
+
+              <div class="field-grid">
+                <label class="field">
+                  <span>等待（秒）</span>
+                  <input
+                    id="hotspotFadeDelayInput"
+                    type="number"
+                    min="0"
+                    max="15"
+                    step="0.5"
+                  />
+                </label>
+                <label class="field">
+                  <span>淡入（秒）</span>
+                  <input
+                    id="hotspotFadeDurationInput"
+                    type="number"
+                    min="0.5"
+                    max="20"
+                    step="0.5"
+                  />
+                </label>
+              </div>
+            </section>
+
+            <section id="hotspotImageSettings" class="inspector-section" hidden>
+              <div class="section-label">热点图片</div>
+              <div class="hotspot-image-preview">
+                <div class="hotspot-image-thumb">
+                  <img id="hotspotImagePreview" alt="" hidden />
+                  <span id="hotspotImageEmpty">暂无图片</span>
+                </div>
+                <div class="hotspot-image-actions">
+                  <div class="button-row">
+                    <button
+                      id="uploadHotspotImageBtn"
+                      class="button button-secondary"
+                      type="button"
+                    >
+                      <svg><use href="#icon-upload"></use></svg>
+                      <span>上传图片</span>
+                    </button>
+                    <button
+                      id="removeHotspotImageBtn"
+                      class="button button-secondary"
+                      type="button"
+                    >
+                      移除
+                    </button>
+                    <button
+                      id="browseUiAssetsBtn"
+                      class="button button-secondary"
+                      type="button"
+                    >
+                      <svg><use href="#icon-assets"></use></svg>
+                      <span>素材库</span>
+                    </button>
+                  </div>
+                  <span id="hotspotImageMeta" class="dialogue-portrait-meta">尚未上传</span>
+                </div>
+              </div>
+              <div class="field-grid">
+                <label class="field">
+                  <span>显示方式</span>
+                  <select id="hotspotImageFitSelect">
+                    <option value="contain">完整显示</option>
+                    <option value="cover">裁切铺满</option>
+                    <option value="fill">拉伸铺满</option>
+                  </select>
+                </label>
+                <div class="field">
+                  <span>透明度</span>
+                  <div class="rotation-control">
+                    <input
+                      id="hotspotImageOpacityRange"
+                      class="rotation-range"
+                      type="range"
+                      min="10"
+                      max="100"
+                      step="5"
+                      aria-label="图片透明度"
+                    />
+                    <span class="rotation-value">
+                      <input
+                        id="hotspotImageOpacityInput"
+                        type="number"
+                        min="10"
+                        max="100"
+                        step="5"
+                        aria-label="图片透明度数值"
+                      />
+                      <span>%</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="inspector-section">
+              <div class="section-label">交互音效</div>
+              <label class="field">
+                <span>音效</span>
+                <select id="hotspotSoundEffectSelect">
+                  <option value="">不播放音效</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>音量（%）</span>
+                <input
+                  id="hotspotSoundEffectVolumeInput"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="5"
+                />
+              </label>
+            </section>
+
+            <section class="inspector-section">
+              <div class="section-label">位置与尺寸</div>
+              <div class="coordinate-grid">
+                <label>
+                  <span>X</span>
+                  <input id="hotspotXInput" type="number" min="0" max="100" step="0.1" />
+                </label>
+                <label>
+                  <span>Y</span>
+                  <input id="hotspotYInput" type="number" min="0" max="100" step="0.1" />
+                </label>
+                <label>
+                  <span>宽</span>
+                  <input id="hotspotWInput" type="number" min="1" max="100" step="0.1" />
+                </label>
+                <label>
+                  <span>高</span>
+                  <input id="hotspotHInput" type="number" min="1" max="100" step="0.1" />
+                </label>
+              </div>
+              <div id="triangleSizeField" class="field" hidden>
+                <span>像素块整体大小</span>
+                <div class="rotation-control">
+                  <input
+                    id="hotspotSizeRange"
+                    class="rotation-range"
+                    type="range"
+                    min="1"
+                    max="100"
+                    step="0.5"
+                    aria-label="像素块整体大小"
+                  />
+                  <span class="rotation-value">
+                    <input
+                      id="hotspotSizeInput"
+                      type="number"
+                      min="1"
+                      max="100"
+                      step="0.1"
+                      aria-label="像素块整体大小数值"
+                    />
+                    <span>%</span>
+                  </span>
+                </div>
+                <small class="field-help">
+                  按当前宽高比联动缩放，中心位置保持不变。快捷键：<kbd>[</kbd> / <kbd>]</kbd>
+                </small>
+                <button
+                  id="normalizeTriangleSizeBtn"
+                  class="button button-secondary triangle-size-normalize"
+                  type="button"
+                >
+                  本场景全部设为 5%
+                </button>
+              </div>
+              <div id="hotspotRotationField" class="field" hidden>
+                <span>旋转角度</span>
+                <div class="rotation-control">
+                  <input
+                    id="hotspotRotationRange"
+                    class="rotation-range"
+                    type="range"
+                    min="0"
+                    max="359"
+                    step="1"
+                    aria-label="旋转角度"
+                  />
+                  <span class="rotation-value">
+                    <input
+                      id="hotspotRotationInput"
+                      type="number"
+                      min="0"
+                      max="359"
+                      step="1"
+                      aria-label="旋转角度数值"
+                    />
+                    <span>°</span>
+                  </span>
+                </div>
+              </div>
+              <label id="hotspotDirectionKeyField" class="field" hidden>
+                <span>键盘方向</span>
+                <select id="hotspotDirectionKeySelect">
+                  <option value="w">W · 向上</option>
+                  <option value="a">A · 向左</option>
+                  <option value="s">S · 向下</option>
+                  <option value="d">D · 向右</option>
+                </select>
+                <small class="field-help">
+                  手动选择该方向键对应的键盘按键，旋转角度不会改变此选项。
+                </small>
+              </label>
+            </section>
+
+            <section class="inspector-section">
+              <label class="field">
+                <span>点击后文本</span>
+                <textarea
+                  id="hotspotResultInput"
+                  rows="4"
+                  maxlength="800"
+                  placeholder="例如：门锁纹丝不动，锁孔里积着薄灰。"
+                ></textarea>
+              </label>
+
+              <div class="field">
+                <span>需要物品</span>
+                <select id="hotspotRequiredItemModeSelect">
+                  <option value="held">手持任意一件</option>
+                  <option value="all">背包拥有全部</option>
+                  <option value="any">背包拥有任意一件</option>
+                </select>
+                <div id="hotspotRequiredItemsList" class="required-item-list"></div>
+                <small class="field-help">
+                  可多选物品。条件不满足时显示上方“点击后文本”，不会自动提示所需物品名称。
+                </small>
+              </div>
+
+              <label class="field">
+                <span>给予物品</span>
+                <input
+                  id="hotspotGrantedItemInput"
+                  type="text"
+                  list="projectItemOptions"
+                  maxlength="80"
+                  placeholder="可留空"
+                />
+              </label>
+
+              <label class="field">
+                <span>跳转场景</span>
+                <select id="hotspotTargetSceneSelect">
+                  <option value="">不跳转</option>
+                </select>
+              </label>
+
+              <div class="field">
+                <span>顺序对话</span>
+                <div id="hotspotDialogueTriggerList" class="dialogue-trigger-list"></div>
+                <div class="dialogue-trigger-add">
+                  <select id="hotspotDialogueSelect" aria-label="选择要添加的对话树">
+                    <option value="">选择对话树</option>
+                  </select>
+                  <button
+                    id="addHotspotDialogueTriggerBtn"
+                    class="button button-secondary"
+                    type="button"
+                  >
+                    <svg><use href="#icon-plus"></use></svg>
+                    <span>添加触发</span>
+                  </button>
+                </div>
+                <small class="field-help">
+                  列表从上到下检查。重叠热点会优先选择当前有可用对话的热点，其中条件型对话优先。
+                </small>
+              </div>
+
+              <label class="field">
+                <span>作者备注</span>
+                <textarea
+                  id="hotspotNoteInput"
+                  rows="3"
+                  maxlength="500"
+                  placeholder="记录谜题依赖或后续修改"
+                ></textarea>
+              </label>
+            </section>
+
+            <section class="inspector-section">
+              <div class="button-stack">
+                <button id="duplicateHotspotBtn" class="button button-secondary" type="button">
+                  <svg><use href="#icon-copy"></use></svg>
+                  <span id="duplicateHotspotLabel">复制热点</span>
+                </button>
+                <button id="deleteHotspotBtn" class="button button-danger-quiet" type="button">
+                  <svg><use href="#icon-trash"></use></svg>
+                  <span id="deleteHotspotLabel">删除热点</span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <button id="panelScrim" class="panel-scrim" type="button" aria-label="关闭设置面板" hidden></button>
+    <div id="backpackModal" class="backpack-modal" hidden>
+      <section
+        class="backpack-manager"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="backpackManagerTitle"
+      >
+        <header class="backpack-manager-heading">
+          <div>
+            <span class="panel-kicker">项目设置</span>
+            <h2 id="backpackManagerTitle">背包物品</h2>
+          </div>
+          <button
+            id="closeBackpackBtn"
+            class="icon-button"
+            type="button"
+            aria-label="关闭背包设置"
+            title="关闭背包设置"
+          >
+            <svg><use href="#icon-close"></use></svg>
+          </button>
+        </header>
+
+        <div class="backpack-manager-body">
+          <aside class="backpack-manager-list-pane">
+            <button id="addBackpackItemBtn" class="button button-secondary" type="button">
+              <svg><use href="#icon-plus"></use></svg>
+              <span>添加物品</span>
+            </button>
+            <div id="backpackItemList" class="backpack-item-list"></div>
+          </aside>
+
+          <div id="backpackItemEditor" class="backpack-item-editor" hidden>
+            <label class="field">
+              <span>物品名称</span>
+              <input id="backpackItemNameInput" type="text" maxlength="80" />
+            </label>
+            <label class="field">
+              <span>物品描述</span>
+              <textarea
+                id="backpackItemDescriptionInput"
+                rows="4"
+                maxlength="500"
+                placeholder="玩家在背包中看到的说明"
+              ></textarea>
+            </label>
+            <div class="backpack-item-settings">
+              <label class="field">
+                <span>物品颜色</span>
+                <input id="backpackItemColorInput" type="color" value="#c58a2a" />
+              </label>
+              <label class="checkbox-field backpack-initial-field">
+                <input id="backpackItemInitialToggle" type="checkbox" />
+                <span>试玩开始时持有</span>
+              </label>
+            </div>
+            <button id="deleteBackpackItemBtn" class="button button-danger-quiet" type="button">
+              <svg><use href="#icon-trash"></use></svg>
+              <span>删除物品</span>
+            </button>
+          </div>
+
+          <div id="backpackItemEmpty" class="backpack-item-empty">
+            <svg><use href="#icon-backpack"></use></svg>
+            <strong>还没有背包物品</strong>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div id="dialogueModal" class="backpack-modal dialogue-modal" hidden>
+      <section
+        class="backpack-manager dialogue-manager"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dialogueManagerTitle"
+      >
+        <header class="backpack-manager-heading">
+          <div>
+            <span class="panel-kicker">项目设置</span>
+            <h2 id="dialogueManagerTitle">对话树</h2>
+          </div>
+          <button
+            id="closeDialogueBtn"
+            class="icon-button"
+            type="button"
+            aria-label="关闭对话设置"
+            title="关闭对话设置"
+          >
+            <svg><use href="#icon-close"></use></svg>
+          </button>
+        </header>
+
+        <div class="dialogue-manager-body">
+          <aside class="dialogue-tree-pane">
+            <button id="addDialogueBtn" class="button button-secondary" type="button">
+              <svg><use href="#icon-plus"></use></svg>
+              <span>新建对话</span>
+            </button>
+            <div id="dialogueTreeList" class="dialogue-tree-list"></div>
+          </aside>
+
+          <div id="dialogueWorkspace" class="dialogue-workspace" hidden>
+            <div class="dialogue-meta-row">
+              <label class="field">
+                <span>对话名称</span>
+                <input id="dialogueNameInput" type="text" maxlength="80" />
+              </label>
+              <label class="field">
+                <span>起始节点</span>
+                <select id="dialogueStartNodeSelect"></select>
+              </label>
+              <button
+                id="deleteDialogueBtn"
+                class="button button-danger-quiet dialogue-delete-button"
+                type="button"
+              >
+                <svg><use href="#icon-trash"></use></svg>
+                <span>删除对话</span>
+              </button>
+            </div>
+
+            <div class="dialogue-style-row">
+              <label class="field">
+                <span>对白字体</span>
+                <select id="dialogueFontFamilySelect">
+                  <option value="pixel">像素等宽</option>
+                  <option value="tinyrpg" style="font-family: 'TinyRpgNecroRomance'">Tiny RPG 像素 16</option>
+                  <option value="changban" style="font-family: 'ChangBanDianSong'">长坂点宋 12</option>
+                  <option value="renou" style="font-family: 'RenOuFangSong'">人偶仿宋 16–17</option>
+                  <option value="sans">现代黑体</option>
+                  <option value="serif">宋体衬线</option>
+                  <option value="hand">手写楷体</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>字号</span>
+                <input
+                  id="dialogueTextSizeInput"
+                  type="number"
+                  min="12"
+                  max="28"
+                  step="1"
+                />
+              </label>
+              <label class="field">
+                <span>行距</span>
+                <input
+                  id="dialogueLineHeightInput"
+                  type="number"
+                  min="1.2"
+                  max="2.2"
+                  step="0.05"
+                />
+              </label>
+              <label class="field">
+                <span>框宽（%）</span>
+                <input
+                  id="dialogueBoxWidthInput"
+                  type="number"
+                  min="26"
+                  max="38"
+                  step="1"
+                />
+              </label>
+            </div>
+
+            <div class="dialogue-node-workspace">
+              <aside class="dialogue-node-pane">
+                <button id="addDialogueNodeBtn" class="button button-secondary" type="button">
+                  <svg><use href="#icon-plus"></use></svg>
+                  <span>添加节点</span>
+                </button>
+                <div id="dialogueNodeList" class="dialogue-node-list"></div>
+              </aside>
+
+              <div id="dialogueNodeEditor" class="dialogue-node-editor" hidden>
+                <div class="field-grid">
+                  <label class="field">
+                    <span>节点名称</span>
+                    <input id="dialogueNodeNameInput" type="text" maxlength="80" />
+                  </label>
+                  <label class="field">
+                    <span>说话人</span>
+                    <input
+                      id="dialogueNodeSpeakerInput"
+                      type="text"
+                      maxlength="80"
+                      placeholder="可留空"
+                    />
+                  </label>
+                </div>
+
+                <label class="field">
+                  <span>对话内容</span>
+                  <textarea
+                    id="dialogueNodeTextInput"
+                    rows="5"
+                    maxlength="2000"
+                    placeholder="输入这个节点显示的对白"
+                  ></textarea>
+                </label>
+
+                <div class="dialogue-highlight-section">
+                  <div class="dialogue-highlight-heading">
+                    <span>文字高亮</span>
+                    <button
+                      id="highlightDialogueSelectionBtn"
+                      class="button button-secondary"
+                      type="button"
+                    >
+                      高亮所选文字
+                    </button>
+                  </div>
+                  <label class="field">
+                    <span>高亮词组</span>
+                    <input
+                      id="dialogueNodeHighlightsInput"
+                      type="text"
+                      maxlength="2000"
+                      placeholder="用逗号分隔，例如：铜钥匙，危险"
+                    />
+                  </label>
+                  <div
+                    id="dialogueHighlightPreview"
+                    class="dialogue-highlight-preview is-empty"
+                    aria-live="polite"
+                  ></div>
+                  <small class="field-help">
+                    可直接输入词组，或在上方对白中选中文字后添加；同一词组会高亮所有出现位置。
+                  </small>
+                </div>
+
+                <div class="dialogue-audio-section">
+                  <div class="section-label">对白音频</div>
+                  <div class="dialogue-audio-row">
+                    <label class="field">
+                      <span>配音</span>
+                      <select id="dialogueNodeVoiceSelect"></select>
+                    </label>
+                    <label class="field dialogue-audio-volume">
+                      <span>音量（%）</span>
+                      <input
+                        id="dialogueNodeVoiceVolumeInput"
+                        type="number"
+                        min="0"
+                        max="100"
+                        step="5"
+                      />
+                    </label>
+                    <button
+                      id="uploadDialogueVoiceBtn"
+                      class="icon-button dialogue-audio-action"
+                      type="button"
+                      aria-label="上传配音"
+                      title="上传配音"
+                    >
+                      <svg><use href="#icon-upload"></use></svg>
+                    </button>
+                    <button
+                      id="previewDialogueVoiceBtn"
+                      class="icon-button dialogue-audio-action"
+                      type="button"
+                      aria-label="试听配音"
+                      title="试听配音"
+                    >
+                      <svg><use href="#icon-play"></use></svg>
+                    </button>
+                  </div>
+                  <div class="dialogue-audio-row">
+                    <label class="field">
+                      <span>音效</span>
+                      <select id="dialogueNodeSoundEffectSelect"></select>
+                    </label>
+                    <label class="field dialogue-audio-volume">
+                      <span>音量（%）</span>
+                      <input
+                        id="dialogueNodeSoundEffectVolumeInput"
+                        type="number"
+                        min="0"
+                        max="100"
+                        step="5"
+                      />
+                    </label>
+                    <button
+                      id="uploadDialogueSoundEffectBtn"
+                      class="icon-button dialogue-audio-action"
+                      type="button"
+                      aria-label="上传对话音效"
+                      title="上传对话音效"
+                    >
+                      <svg><use href="#icon-upload"></use></svg>
+                    </button>
+                    <button
+                      id="previewDialogueSoundEffectBtn"
+                      class="icon-button dialogue-audio-action"
+                      type="button"
+                      aria-label="试听对话音效"
+                      title="试听对话音效"
+                    >
+                      <svg><use href="#icon-play"></use></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <label class="field">
+                  <span>给予道具</span>
+                  <input
+                    id="dialogueNodeGrantedItemsInput"
+                    type="text"
+                    list="projectItemOptions"
+                    placeholder="用逗号分隔多个道具"
+                  />
+                </label>
+                <small class="field-help">
+                  玩家进入此节点时获得这些道具；本次试玩中已持有的道具不会重复添加。
+                </small>
+
+                <div class="dialogue-portrait-section">
+                  <div class="section-label">角色立绘</div>
+                  <div class="dialogue-portrait-preview">
+                    <div class="dialogue-portrait-thumb">
+                      <img id="dialoguePortraitPreview" alt="" hidden />
+                      <span id="dialoguePortraitEmpty">暂无立绘</span>
+                    </div>
+                    <div class="dialogue-portrait-actions">
+                      <div class="button-row">
+                        <button
+                          id="uploadDialoguePortraitBtn"
+                          class="button button-secondary"
+                          type="button"
+                        >
+                          <svg><use href="#icon-upload"></use></svg>
+                          <span>上传立绘</span>
+                        </button>
+                        <button
+                          id="removeDialoguePortraitBtn"
+                          class="button button-secondary"
+                          type="button"
+                        >
+                          移除
+                        </button>
+                      </div>
+                      <span id="dialoguePortraitMeta" class="dialogue-portrait-meta">
+                        支持带透明背景的 PNG / WEBP
+                      </span>
+                    </div>
+                  </div>
+                  <div class="field-grid">
+                    <label class="field">
+                      <span>显示在</span>
+                      <select id="dialoguePortraitPositionSelect">
+                        <option value="left">左侧</option>
+                        <option value="right">右侧</option>
+                      </select>
+                    </label>
+                    <div class="field">
+                      <span>缩放</span>
+                      <div class="rotation-control">
+                        <input
+                          id="dialoguePortraitScaleRange"
+                          class="rotation-range"
+                          type="range"
+                          min="50"
+                          max="150"
+                          step="5"
+                          aria-label="立绘缩放"
+                        />
+                        <span class="rotation-value">
+                          <input
+                            id="dialoguePortraitScaleInput"
+                            type="number"
+                            min="50"
+                            max="150"
+                            step="5"
+                            aria-label="立绘缩放数值"
+                          />
+                          <span>%</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dialogue-options-heading">
+                  <span>分支选项</span>
+                  <button id="addDialogueOptionBtn" class="button button-secondary" type="button">
+                    <svg><use href="#icon-plus"></use></svg>
+                    <span>添加选项</span>
+                  </button>
+                </div>
+                <div id="dialogueOptionsList" class="dialogue-options-list"></div>
+
+                <button
+                  id="deleteDialogueNodeBtn"
+                  class="button button-danger-quiet dialogue-delete-button"
+                  type="button"
+                >
+                  <svg><use href="#icon-trash"></use></svg>
+                  <span>删除节点</span>
+                </button>
+              </div>
+
+              <div id="dialogueNodeEmpty" class="backpack-item-empty" hidden>
+                <svg><use href="#icon-dialogue"></use></svg>
+                <strong>这个对话还没有节点</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="dialogueEmpty" class="backpack-item-empty dialogue-empty">
+            <svg><use href="#icon-dialogue"></use></svg>
+            <strong>还没有对话树</strong>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div id="audioModal" class="backpack-modal audio-modal" hidden>
+      <section
+        class="backpack-manager audio-manager"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="audioManagerTitle"
+      >
+        <header class="backpack-manager-heading">
+          <div>
+            <span class="panel-kicker">项目设置</span>
+            <h2 id="audioManagerTitle">音乐、配音与音效</h2>
+          </div>
+          <button
+            id="closeAudioBtn"
+            class="icon-button"
+            type="button"
+            aria-label="关闭音频设置"
+            title="关闭音频设置"
+          >
+            <svg><use href="#icon-close"></use></svg>
+          </button>
+        </header>
+
+        <div class="audio-manager-body">
+          <aside class="audio-list-pane">
+            <button id="addAudioBtn" class="button button-secondary" type="button">
+              <svg><use href="#icon-plus"></use></svg>
+              <span>添加音频</span>
+            </button>
+            <div id="audioAssetList" class="audio-asset-list"></div>
+          </aside>
+
+          <div id="audioAssetEditor" class="audio-asset-editor" hidden>
+            <div class="audio-asset-icon">
+              <svg><use href="#icon-audio"></use></svg>
+            </div>
+            <label class="field">
+              <span>音频名称</span>
+              <input id="audioAssetNameInput" type="text" maxlength="100" />
+            </label>
+            <label class="field">
+              <span>用途</span>
+              <select id="audioAssetTypeSelect">
+                <option value="music">背景音乐</option>
+                <option value="voice">角色配音</option>
+                <option value="sfx">交互音效</option>
+              </select>
+            </label>
+            <div id="audioAssetMeta" class="image-meta">尚未选择音频</div>
+            <div class="button-row">
+              <button id="previewAudioAssetBtn" class="button button-primary" type="button">
+                <svg><use href="#icon-play"></use></svg>
+                <span>试听</span>
+              </button>
+              <button id="deleteAudioAssetBtn" class="button button-danger-quiet" type="button">
+                <svg><use href="#icon-trash"></use></svg>
+                <span>删除</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="audioAssetEmpty" class="backpack-item-empty audio-empty">
+            <svg><use href="#icon-audio"></use></svg>
+            <strong>还没有音乐、配音或音效</strong>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div id="assetLibraryModal" class="backpack-modal asset-modal" hidden>
+      <section
+        class="backpack-manager asset-manager"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="assetLibraryTitle"
+      >
+        <header class="backpack-manager-heading">
+          <div>
+            <span class="panel-kicker">RPG Gaming UI</span>
+            <h2 id="assetLibraryTitle">UI 素材库</h2>
+          </div>
+          <button
+            id="closeAssetLibraryBtn"
+            class="icon-button"
+            type="button"
+            aria-label="关闭素材库"
+            title="关闭素材库"
+          >
+            <svg><use href="#icon-close"></use></svg>
+          </button>
+        </header>
+        <div class="asset-library-toolbar">
+          <div id="assetCategoryFilters" class="asset-category-filters"></div>
+          <span id="assetLibraryCount" class="asset-library-count"></span>
+        </div>
+        <div id="assetLibraryGrid" class="asset-library-grid"></div>
+      </section>
+    </div>
+    <div id="uiStudio" class="ui-studio" hidden>
+      <header class="ui-studio-header">
+        <div>
+          <span class="panel-kicker">全局界面</span>
+          <h2>UI 编辑器</h2>
+        </div>
+        <div class="ui-studio-actions">
+          <button id="addUiImageBtn" class="button button-secondary" type="button">
+            <svg><use href="#icon-assets"></use></svg>
+            <span>添加图片</span>
+          </button>
+          <button id="addUiTextBtn" class="button button-secondary" type="button">
+            <svg><use href="#icon-text"></use></svg>
+            <span>添加文字</span>
+          </button>
+          <button id="addUiBackpackBtn" class="button button-secondary" type="button">
+            <svg><use href="#icon-backpack"></use></svg>
+            <span>背包按钮</span>
+          </button>
+          <button id="closeUiStudioBtn" class="icon-button" type="button" aria-label="关闭 UI 编辑器">
+            <svg><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="ui-studio-body">
+        <aside class="ui-layer-pane">
+          <div class="section-label">UI 图层</div>
+          <div id="uiElementList" class="ui-element-list"></div>
+        </aside>
+
+        <div id="uiEditorViewport" class="ui-editor-viewport">
+          <div id="uiEditorStage" class="ui-editor-stage">
+            <img id="uiEditorBackground" class="ui-editor-background" alt="" draggable="false" />
+            <div id="uiEditorLayer" class="ui-editor-layer"></div>
+          </div>
+        </div>
+
+        <aside class="ui-properties-pane">
+          <div id="uiElementEmpty" class="backpack-item-empty ui-element-empty">
+            <svg><use href="#icon-layout"></use></svg>
+            <strong>选择一个 UI 元素</strong>
+          </div>
+
+          <div id="uiElementEditor" class="ui-element-editor" hidden>
+            <div class="ui-element-heading">
+              <span id="uiElementKindLabel" class="type-badge type-inspect">图片</span>
+              <code id="uiElementIdLabel">ui</code>
+            </div>
+
+            <label class="field">
+              <span>图层名称</span>
+              <input id="uiElementNameInput" type="text" maxlength="80" />
+            </label>
+
+            <label class="field">
+              <span>点击功能</span>
+              <select id="uiElementActionSelect">
+                <option value="none">仅显示</option>
+                <option value="backpack">打开背包</option>
+                <option value="dialogue">开始对话</option>
+                <option value="scene">跳转场景</option>
+                <option value="mute">切换音乐静音</option>
+                <option value="exit">退出试玩</option>
+              </select>
+            </label>
+
+            <label id="uiElementDialogueTargetField" class="field" hidden>
+              <span>对话树</span>
+              <select id="uiElementDialogueTargetSelect"></select>
+            </label>
+
+            <label id="uiElementSceneTargetField" class="field" hidden>
+              <span>目标场景</span>
+              <select id="uiElementSceneTargetSelect"></select>
+            </label>
+
+            <div class="inspector-section ui-element-section">
+              <div class="section-label">位置与尺寸</div>
+              <div class="coordinate-grid">
+                <label><span>X</span><input id="uiElementXInput" type="number" min="0" max="100" step="0.1" /></label>
+                <label><span>Y</span><input id="uiElementYInput" type="number" min="0" max="100" step="0.1" /></label>
+                <label><span>宽</span><input id="uiElementWInput" type="number" min="1" max="100" step="0.1" /></label>
+                <label><span>高</span><input id="uiElementHInput" type="number" min="1" max="100" step="0.1" /></label>
+              </div>
+            </div>
+
+            <div id="uiElementImageSettings" class="inspector-section ui-element-section" hidden>
+              <div class="section-label">图片</div>
+              <div id="uiImageMeta" class="image-meta">尚未选择图片</div>
+              <div class="button-row">
+                <button id="chooseUiImageAssetBtn" class="button button-secondary" type="button">
+                  <svg><use href="#icon-assets"></use></svg>
+                  <span>素材库</span>
+                </button>
+                <button id="uploadUiImageBtn" class="button button-secondary" type="button">
+                  <svg><use href="#icon-upload"></use></svg>
+                  <span>上传</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="uiElementTextSettings" class="inspector-section ui-element-section" hidden>
+              <label class="field">
+                <span>文字</span>
+                <textarea id="uiElementTextInput" rows="3" maxlength="500"></textarea>
+              </label>
+              <div class="field-grid">
+                <label class="field">
+                  <span>字体</span>
+                  <select id="uiElementFontSelect">
+                    <option value="pixel">像素等宽</option>
+                    <option value="tinyrpg" style="font-family: 'TinyRpgNecroRomance'">Tiny RPG 像素 16</option>
+                    <option value="changban" style="font-family: 'ChangBanDianSong'">长坂点宋 12</option>
+                    <option value="renou" style="font-family: 'RenOuFangSong'">人偶仿宋 16–17</option>
+                    <option value="sans">现代黑体</option>
+                    <option value="serif">宋体衬线</option>
+                    <option value="hand">手写楷体</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>字号</span>
+                  <input id="uiElementFontSizeInput" type="number" min="10" max="80" step="1" />
+                </label>
+              </div>
+              <div class="field-grid">
+                <label class="field">
+                  <span>颜色</span>
+                  <input id="uiElementTextColorInput" type="color" value="#ffffff" />
+                </label>
+                <label class="field">
+                  <span>对齐</span>
+                  <select id="uiElementTextAlignSelect">
+                    <option value="left">左对齐</option>
+                    <option value="center">居中</option>
+                    <option value="right">右对齐</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <label class="checkbox-field">
+              <input id="uiElementVisibleToggle" type="checkbox" />
+              <span>在试玩中显示</span>
+            </label>
+
+            <div class="button-stack">
+              <button id="duplicateUiElementBtn" class="button button-secondary" type="button">
+                <svg><use href="#icon-copy"></use></svg>
+                <span>复制 UI 元素</span>
+              </button>
+              <button id="deleteUiElementBtn" class="button button-danger-quiet" type="button">
+                <svg><use href="#icon-trash"></use></svg>
+                <span>删除 UI 元素</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <datalist id="projectItemOptions"></datalist>
+    <div id="dragOverlay" class="drag-overlay" hidden>
+      <div class="drag-overlay-inner">
+        <svg><use href="#icon-upload"></use></svg>
+        <strong>松开以上传背景图</strong>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <input id="backgroundFileInput" type="file" accept="image/*" hidden />
+    <input id="videoFileInput" type="file" accept="video/mp4,video/webm,video/ogg" hidden />
+    <input
+      id="sceneMusicFileInput"
+      type="file"
+      accept="audio/*,.mp3,.ogg,.wav,.m4a,.aac,.webm,.flac"
+      hidden
+    />
+    <input id="projectFileInput" type="file" accept="application/json,.json" hidden />
+    <input id="dialoguePortraitFileInput" type="file" accept="image/*" hidden />
+    <input
+      id="dialogueVoiceFileInput"
+      type="file"
+      accept="audio/*,.mp3,.ogg,.wav,.m4a,.aac,.webm,.flac"
+      hidden
+    />
+    <input
+      id="dialogueSoundEffectFileInput"
+      type="file"
+      accept="audio/*,.mp3,.ogg,.wav,.m4a,.aac,.webm,.flac"
+      hidden
+    />
+    <input id="hotspotImageFileInput" type="file" accept="image/*" hidden />
+    <input id="uiImageFileInput" type="file" accept="image/*" hidden />
+    <input
+      id="audioAssetFileInput"
+      type="file"
+      accept="audio/*,.mp3,.ogg,.wav,.m4a,.aac,.webm"
+      hidden
+    />
+
+    <script src="./data/player-project.js"></script>
+    <script src="./player-boot.js"></script>
+    <script src="./rpg-ui-assets.js"></script>
+    <script src="./app.js"></script>
+    <script src="./player-after.js"></script>
+  </body>
+</html>

@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Orpheus: a point-and-click puzzle case study about memory, ritual and bargaining with Death.">
+  <meta name="theme-color" content="#0c0c0b">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Orpheus">
+  <meta property="og:description" content="Enter the underworld, recover the chess pieces lost by Death, and decide which memories are worth bringing back.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/cover.webp">
+  <title>Orpheus - Zhang Leyin</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="orpheus.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="page-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="case-header" id="case-header">
+    <a class="case-brand" href="#home" aria-label="返回 Orpheus 首页">
+      <span class="brand-glyph">O</span>
+      <span class="brand-copy">
+        <strong>ORPHEUS</strong>
+        <small>ZHANG LEYIN / 2026</small>
+      </span>
+    </a>
+
+    <nav class="case-nav" aria-label="Orpheus 案例导航">
+      <a href="#home"><span>00</span>Home</a>
+      <a href="#ideation"><span>01</span>Ideation</a>
+      <a href="#journey"><span>02</span>Visual Journey</a>
+      <a href="#project"><span>03</span>Project</a>
+      <a href="#about"><span>04</span>About</a>
+    </nav>
+
+    <button class="case-language-toggle" type="button" data-case-language aria-label="Switch to Chinese">
+      <span>中文</span>
+    </button>
+
+    <a class="portfolio-return" href="../index.html#work">
+      <span>Portfolio</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+    </a>
+
+    <button class="case-menu-toggle" type="button" aria-controls="case-mobile-nav" aria-expanded="false">
+      <span class="sr-only">打开导航</span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <nav class="case-mobile-nav" id="case-mobile-nav" aria-label="移动端案例导航" aria-hidden="true">
+    <div class="mobile-nav-meta"><span>CASE / 05</span><span>ORPHEUS</span></div>
+    <a href="#home"><span>00</span>Home</a>
+    <a href="#ideation"><span>01</span>Ideation</a>
+    <a href="#journey"><span>02</span>Visual Journey</a>
+    <a href="#project"><span>03</span>Project</a>
+    <a href="#about"><span>04</span>About</a>
+    <a href="../index.html#work"><span>↗</span>Back to portfolio</a>
+  </nav>
+
+  <main id="main">
+    <section class="case-hero" id="home" aria-labelledby="hero-title">
+      <img class="hero-image" src="assets/cover.webp" alt="Orpheus 冥界月门场景">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+
+      <div class="hero-index" aria-hidden="true">
+        <span>PROJECT / 05</span>
+        <i></i>
+        <span>WEB BUILD / 01</span>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow" data-reveal>MYTH / MEMORY / EXCHANGE</p>
+        <h1 id="hero-title" data-reveal>
+          <span>ORPHEUS</span>
+          <em data-no-translate>俄耳甫斯</em>
+        </h1>
+        <p class="hero-deck" data-reveal>
+          进入死者的领域，找回死神遗失的棋子。每一次拾取、献祭与回头，
+          都在问同一个问题：为了回去，你愿意忘记什么？
+        </p>
+        <div class="hero-actions" data-reveal>
+          <a class="primary-action" href="#project">
+            <span>进入可玩原型</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg>
+          </a>
+          <a class="text-action" href="#ideation">阅读创作过程</a>
+        </div>
+      </div>
+
+      <dl class="hero-meta" data-reveal>
+        <div><dt>Format</dt><dd>点击式解谜</dd></div>
+        <div><dt>Build</dt><dd>网页原型</dd></div>
+        <div><dt>Scenes</dt><dd>96</dd></div>
+        <div><dt>Role</dt><dd>独立创作</dd></div>
+      </dl>
+
+      <a class="hero-next" href="#ideation">
+        <span>Next / 01 Ideation</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <section class="thesis-band" aria-label="项目命题">
+      <span class="band-label">THESIS / 001</span>
+      <p>
+        死亡不是终点，而是一场规则不公平的交换。
+        <span>Death is not an ending. It is an unequal exchange.</span>
+      </p>
+      <span class="band-mark" aria-hidden="true">ORPHIC</span>
+    </section>
+
+    <section class="case-section ideation-section" id="ideation" aria-labelledby="ideation-title">
+      <div class="section-rail">
+        <span>01</span>
+        <span>IDEATION</span>
+        <span>CONCEPT / SYSTEM</span>
+      </div>
+
+      <div class="section-content">
+        <header class="section-heading" data-reveal>
+          <p class="section-code">THE FIRST QUESTION / WHY DESCEND?</p>
+          <h2 id="ideation-title">把寻找妻子，改写成一场与死神谈判。</h2>
+          <p class="section-lead">
+            Orpheus 从一个熟悉的希腊神话出发，却没有把玩家放在“救回欧律狄刻”的单一路径上。
+            主角先进入冥界，替死神寻找三枚遗失的棋子。爱只是动机，真正推动游戏的是交易、记忆与代价。
+          </p>
+        </header>
+
+        <div class="ideation-grid">
+          <figure class="ideation-visual" data-reveal>
+            <img src="assets/descent.webp" alt="Orpheus 冥界下行空间" loading="lazy">
+            <figcaption>
+              <span>FIG. 01</span>
+              冥界不是关卡的背景，而是一套有条件的规则。
+            </figcaption>
+          </figure>
+
+          <div class="ideation-copy" data-reveal>
+            <p class="drop-cap">
+              我想做的不是一个“更难的密室”，而是一座会记忆玩家选择的地下空间。
+              每个房间都使用神话人物、仪式物件或一段无法确认的回忆作为入口。
+              当玩家开始怀疑自己看到的是线索还是误导，叙事与机制才真正重合。
+            </p>
+            <p>
+              项目引用了路易斯·格丽克的诗句、俄耳甫斯与欧律狄刻的回头禁忌、喀耳刻的变形、
+              弥诺陶洛斯的兽性以及月相与潮汐。它们不是装饰性引用，而是分别对应
+              拾取、交换、组合、识别和回退五种玩法。
+            </p>
+          </div>
+        </div>
+
+        <div class="principle-list" aria-label="三条设计原则">
+          <article data-reveal>
+            <span class="principle-index">01</span>
+            <h3>记忆作为地图</h3>
+            <p>场景不只提供出口，也保留玩家曾经做过什么。道具、对白和声音共同构成一条可重访的路径。</p>
+          </article>
+          <article data-reveal>
+            <span class="principle-index">02</span>
+            <h3>物品作为语言</h3>
+            <p>圣杯、女巫之手、石剑与月亮碎片不是钥匙，而是可以彼此解释的句子。组合本身就是叙事。</p>
+          </article>
+          <article data-reveal>
+            <span class="principle-index">03</span>
+            <h3>后退也是动作</h3>
+            <p>“W”既让玩家靠近，也让时间倒流。前进并非天然安全，回头也不只是失败。</p>
+          </article>
+        </div>
+
+        <aside class="research-note" data-reveal>
+          <span>RESEARCH NOTE / 01</span>
+          <p>
+            月相谜题最初被设计成纯粹的规律题，后来加入了“血月不是月相”的排除条件。
+            这样玩家不只需要排列符号，还要先理解眼前的东西属于哪一种知识体系。
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="case-section journey-section" id="journey" aria-labelledby="journey-title">
+      <div class="section-rail">
+        <span>02</span>
+        <span>VISUAL JOURNEY</span>
+        <span>ITERATION / EVIDENCE</span>
+      </div>
+
+      <div class="section-content">
+        <header class="section-heading" data-reveal>
+          <p class="section-code">WORKLOG / BUILD 01-05</p>
+          <h2 id="journey-title">从一张场景图，走到一套能被玩家试错的系统。</h2>
+          <p class="section-lead">
+            下面是项目被不断修改的五个节点。每一版都不是单纯增加内容，
+            而是先找出“玩家为什么看不懂、走不动或听不见”，再决定下一步要改什么。
+          </p>
+        </header>
+
+        <ol class="journey-list">
+          <li class="journey-step" data-reveal>
+            <div class="journey-number">01</div>
+            <figure>
+              <img src="assets/title.webp" alt="Orpheus 标题场景 38" loading="lazy">
+              <figcaption>SCENE 38 / TITLE FRAME</figcaption>
+            </figure>
+            <article>
+              <span class="step-kicker">STARTING POINT / PLAYABLE SLICE</span>
+              <h3>先让场景 38 成为一个真正可进入的入口。</h3>
+              <p>
+                最初的目标很具体：不做一张概念页，而是把场景 38 变成能点击、能转场、
+                能播放声音的试玩入口。标题画面成为叙事门槛，玩家点击之后才进入冥界。
+              </p>
+              <ul>
+                <li>以原谜题 JSON 作为唯一内容源，不再手写第二套场景。</li>
+                <li>保留原版的镜头比例、像素三角、扫描线和热点反馈。</li>
+                <li>将网页版固定在场景 38 开始，缩短第一次进入的时间。</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="journey-step" data-reveal>
+            <div class="journey-number">02</div>
+            <figure>
+              <img src="assets/circe.webp" alt="喀耳刻与冥界走廊场景" loading="lazy">
+              <figcaption>CIRCE / DIALOGUE SEQUENCE</figcaption>
+            </figure>
+            <article>
+              <span class="step-kicker">DIALOGUE / CLUE DELIVERY</span>
+              <h3>把提示藏进人物关系，而不是弹出一段说明书。</h3>
+              <p>
+                游荡的亡魂、喀耳刻、弥诺陶洛斯和死神分别承担不同的信息层。
+                玩家先听到传说，再看到条件，最后才明白“女巫的血肉”和“祭祀圣杯”
+                为什么会组成同一件道具。
+              </p>
+              <ul>
+                <li>对话分支可以跳转场景，避免长段解释打断探索。</li>
+                <li>道具触发对话后可以被消耗，交换感不只停留在文本中。</li>
+                <li>立绘、字号和对话框宽度都按原版运行时保留。</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="journey-step" data-reveal>
+            <div class="journey-number">03</div>
+            <figure>
+              <img src="assets/minotaur.webp" alt="弥诺陶洛斯与献祭仪式场景" loading="lazy">
+              <figcaption>THE OFFERING / ITEM CHAIN</figcaption>
+            </figure>
+            <article>
+              <span class="step-kicker">SYSTEM / INVENTORY + FEEDBACK</span>
+              <h3>让拾取、组合与失败反馈组成一条可读的因果链。</h3>
+              <p>
+                早期试玩里，玩家能看见物件，却不知道它为什么不能使用。
+                后来的修改把“需要什么”和“发生了什么”拆开反馈：条件不足时保留结果文本，
+                条件满足时立刻改变背包、场景和声音。
+              </p>
+              <ul>
+                <li>背包打开时仍可切换场景，减少来回关闭面板的操作。</li>
+                <li>热点名称和编辑器标签从玩家视图移除，只保留叙事文本。</li>
+                <li>物品描述、初始隐藏、最低音乐音量条件均从数据读取。</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="journey-step journey-step-video" data-reveal>
+            <div class="journey-number">04</div>
+            <figure>
+              <video src="assets/redshot.mp4" poster="assets/title.webp" muted loop autoplay playsinline aria-label="Redshot 前进与倒放视觉试验"></video>
+              <figcaption>REDSHOT / HOLD-TO-REWIND STUDY</figcaption>
+            </figure>
+            <article>
+              <span class="step-kicker">INTERACTION STUDY / TIME</span>
+              <h3>让一次按住，同时表达“前进”与“不舍得离开”。</h3>
+              <p>
+                在独立试验中，我做了“按住 W 向前，松手自动倒放”的视频机制。
+                它后来被带进 Orpheus 的节奏设计：移动不是按键连发，而是一段可以被身体感受到的
+                靠近、停顿与回退。
+              </p>
+              <ul>
+                <li>将倒放速度与输入状态绑定，重新调校响应延迟。</li>
+                <li>从普通播放器改为连续时间控制，避免每次归零造成卡顿。</li>
+                <li>视频、场景与音效统一在同一个时间逻辑里。</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="journey-step" data-reveal>
+            <div class="journey-number">05</div>
+            <figure>
+              <img src="assets/moon-room.webp" alt="Orpheus 月相谜题房间" loading="lazy">
+              <figcaption>MOON ROOM / FINAL SCREEN</figcaption>
+            </figure>
+            <article>
+              <span class="step-kicker">FINAL MECHANIC / LUNAR LOGIC</span>
+              <h3>最后一把钥匙不在道具栏里，而在玩家如何理解月亮。</h3>
+              <p>
+                月相谜题把四个主要月相放进 24 小时钟面，并以血月作为误导。
+                玩家需要先排除“月食不是月相”，再借由满月升起的时间反推其余位置。
+                它把前面的神话阅读转换成一次真正的观察。
+              </p>
+              <ul>
+                <li>谜题答案来自天象关系，而不是随机数字。</li>
+                <li>血月作为视觉诱饵，迫使玩家区分母题与机制。</li>
+                <li>两枚月亮碎片需要分别在不同房间取得，再合成为最终钥匙。</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+
+        <div class="iteration-ledger" data-reveal>
+          <div class="ledger-heading">
+            <span>ITERATION LEDGER</span>
+            <span>WHAT CHANGED / WHY IT MATTERED</span>
+          </div>
+          <dl>
+            <div><dt>Audio</dt><dd>修正 base64 音频提取与自动播放许可，避免音乐被浏览器判定为无效文件。</dd></div>
+            <div><dt>Legibility</dt><dd>隐藏“试玩”“文字描述 1”等编辑器标签，让玩家只看到游戏世界。</dd></div>
+            <div><dt>Flow</dt><dd>背包保持可操作，场景切换不断线，减少重复操作。</dd></div>
+            <div><dt>Scale</dt><dd>从单场景试验扩展到 96 个场景、25 件物品与 5 组对话树。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section" id="project" aria-labelledby="project-title">
+      <div class="project-heading-wrap">
+        <div class="section-rail section-rail-light">
+          <span>03</span>
+          <span>PROJECT</span>
+          <span>PLAYABLE BUILD</span>
+        </div>
+        <header class="project-heading" data-reveal>
+          <p class="section-code">SCENE 38 / WEB PROTOTYPE</p>
+          <h2 id="project-title">不要相信月亮。<br><em>先试一次。</em></h2>
+          <p>
+            试玩从标题场景开始。点击场景中的物件、人物与像素三角推进故事；
+            声音会在你第一次进入试玩后开启。
+          </p>
+        </header>
+      </div>
+
+      <div class="game-layout">
+        <div class="game-stage" id="game-stage" data-reveal>
+          <img class="game-poster" src="assets/title.webp" alt="Orpheus 可玩原型封面">
+          <div class="game-poster-shade" aria-hidden="true"></div>
+          <div class="game-poster-copy">
+            <span>ORPHEUS / PLAYABLE PROTOTYPE</span>
+            <strong>进入冥界</strong>
+            <p>96 个场景，5 组对话，25 件物品。建议佩戴耳机。</p>
+            <button class="game-start" type="button" data-start-game>
+              <span class="game-start-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></svg>
+              </span>
+              <span>开始试玩</span>
+            </button>
+          </div>
+          <div class="game-loading" aria-live="polite">
+            <span>LOADING / ORPHEUS</span>
+            <i></i>
+          </div>
+          <iframe
+            id="orpheus-game"
+            title="Orpheus 可玩网页原型"
+            data-src="play/index.html"
+            allow="autoplay; fullscreen; gamepad"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <aside class="game-aside" data-reveal>
+          <dl>
+            <div><dt>Start scene</dt><dd>Scene 38</dd></div>
+            <div><dt>Input</dt><dd>点击 / W / 背包</dd></div>
+            <div><dt>Approx. play</dt><dd>10-20 min</dd></div>
+            <div><dt>Build</dt><dd>Web runtime</dd></div>
+          </dl>
+          <div class="game-aside-copy">
+            <span>RECOMMENDED ROUTE</span>
+            <p>
+              先与游荡的亡魂交谈，找到祭祀圣杯；再进入地窖，取得女巫之手。
+              当你看见月亮时，记得血月不是月相。
+            </p>
+          </div>
+          <a class="fullscreen-link" href="play/index.html" target="_blank" rel="noreferrer">
+            <span>全屏打开试玩</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/></svg>
+          </a>
+        </aside>
+      </div>
+
+      <div class="control-strip" aria-label="试玩提示">
+        <span><kbd>CLICK</kbd> 观察与使用</span>
+        <span><kbd>W</kbd> 按住前进 / 松手回退</span>
+        <span><kbd>BAG</kbd> 查看所得之物</span>
+        <span><kbd>AUDIO</kbd> 建议使用耳机</span>
+      </div>
+    </section>
+
+    <section class="case-section about-section" id="about" aria-labelledby="about-title">
+      <div class="section-rail">
+        <span>04</span>
+        <span>ABOUT</span>
+        <span>REFLECTION / NEXT</span>
+      </div>
+
+      <div class="section-content">
+        <header class="section-heading" data-reveal>
+          <p class="section-code">FIELD NOTES / AFTER THE BUILD</p>
+          <h2 id="about-title">我最初在造一个编辑器。后来才意识到，我真正需要设计的是玩家的相信。</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-profile" data-reveal>
+            <span class="profile-label">AUTHOR / ZHANG LEYIN</span>
+            <p>
+              张乐吟，游戏设计与关卡设计方向。项目由我独立完成场景、系统、叙事、交互、
+              网页运行时整理与视觉呈现。
+            </p>
+            <dl>
+              <div><dt>Focus</dt><dd>实时叙事 / 环境叙事 / 点击式解谜</dd></div>
+              <div><dt>Tools</dt><dd>Mijing runtime / HTML / CSS / JavaScript</dd></div>
+              <div><dt>Year</dt><dd>2026</dd></div>
+              <div><dt>Context</dt><dd>BNBU 课程项目与持续迭代</dd></div>
+            </dl>
+          </div>
+
+          <div class="reflection-copy" data-reveal>
+            <p class="drop-cap">
+              这个项目让我第一次清楚看到，“系统做得出来”与“玩家能够相信”之间有很大的距离。
+              当一个热点能点击、一个道具能组合，并不意味着谜题已经被讲清楚。
+              真正困难的，是决定哪些信息应该被看见，哪些应该被藏起来，以及失败时玩家是否还能继续尝试。
+            </p>
+            <p>
+              音频损坏、自动播放被拦截、编辑器标签泄漏到玩家视图、背包遮挡场景切换，
+              这些问题看起来都像技术故障，但它们最终都变成了体验设计问题。
+              我的调整标准也从“功能是否存在”变成“玩家是否能理解刚刚发生了什么”。
+            </p>
+            <p>
+              下一阶段，我希望补齐移动端输入、更明确的失败反馈和章节级存档，
+              并把 Orpheus 从一段可进入的原型，发展成可以完整试玩、也可以被陌生人独立理解的短篇作品。
+            </p>
+          </div>
+        </div>
+
+        <div class="talk-track" data-reveal>
+          <div class="talk-heading">
+            <span>PRESENTATION CUT / 4 MIN</span>
+            <h3>一条适合现场演示的观看路径</h3>
+          </div>
+          <ol>
+            <li><span>00:00</span><p>从“替死神找回棋子”说明交换关系，而不是先讲俄耳甫斯神话梗概。</p></li>
+            <li><span>00:45</span><p>展示场景 38 与第一段对话，让观众看到文字如何变成物件条件。</p></li>
+            <li><span>02:00</span><p>演示一次拾取、一次错误使用与一次成功组合，说明反馈如何改变理解。</p></li>
+            <li><span>03:20</span><p>以月相谜题收束：最后的答案来自观察和排除，而不是记答案。</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="case-footer">
+    <a class="footer-return" href="../index.html#work">
+      <span>Back to selected work</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>
+    </a>
+    <div class="footer-title">
+      <span data-no-translate>ORPHEUS / 俄耳甫斯</span>
+      <strong>Zhang Leyin</strong>
+    </div>
+    <div class="footer-meta">
+      <span>BNBU / GAME DESIGN</span>
+      <span>WEB CASE STUDY / 2026</span>
+    </div>
+  </footer>
+
+  <script src="orpheus.js"></script>
+</body>
+</html>
