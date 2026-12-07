@@ -15,6 +15,27 @@
   font-display: swap;
 }
 
+/* Display face for every large heading: a blackletter pixel alphabet.
+   One weight only, so 700 is synthesized — which is what makes it read as
+   engraved rather than merely thin at 64px and above. */
+@font-face {
+  font-family: "Tiny RPG";
+  src: url("../assets/fonts/tiny-rpg-necro-romance-16px-square.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* CJK companion for the display face: the project's own dot-matrix Song,
+   subset to just the characters that appear in headings (13 KB). */
+@font-face {
+  font-family: "Changban";
+  src: url("../assets/fonts/changban-headings.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   /* surfaces */
   --ink: #0b0a09;
@@ -43,6 +64,7 @@
 
   /* one family, four roles */
   --font-pixel: "Vergilia", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-title: "Tiny RPG", "Changban", "Vergilia", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
   --font-display: var(--font-pixel);
   --font-body: var(--font-pixel);
   --font-mono: var(--font-pixel);
@@ -117,10 +139,13 @@ p {
 h1,
 h2,
 h3 {
-  font-weight: 700;
-  /* keeps word gaps readable when the single weight is emboldened */
+  font-weight: 400;
+  /* keeps word gaps readable at display sizes */
   word-spacing: 0.07em;
 }
+
+/* the display-face assignment lives at the end of this file so it wins
+   against the per-section heading rules */
 
 section[id] {
   scroll-margin-top: calc(var(--header-height) + 8px);
@@ -2919,3 +2944,150 @@ kbd {
     max-width: none;
   }
 }
+
+/* --- Editor showcase ---------------------------------------------------- */
+
+.editor-feature {
+  margin-top: clamp(56px, 7vw, 96px);
+  padding: clamp(26px, 3.4vw, 48px);
+  border: 12px solid transparent;
+  border-image: var(--frame-gold) 15 / 12px stretch;
+  background:
+    radial-gradient(70% 50% at 0% 0%, rgba(147, 51, 42, 0.12), transparent 70%),
+    var(--ink-2);
+}
+
+.editor-head {
+  max-width: 880px;
+}
+
+.editor-head .section-code {
+  color: var(--gold);
+}
+
+.editor-head h3 {
+  margin: 18px 0 0;
+  font-size: clamp(30px, 3.2vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.editor-lead {
+  max-width: 66ch;
+  margin-top: 18px;
+  color: var(--bone-dim);
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.editor-cta {
+  margin-top: 26px;
+}
+
+.editor-shot {
+  margin: clamp(28px, 3.4vw, 44px) 0 0;
+}
+
+.editor-shot img {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  filter: saturate(0.92) contrast(1.02);
+}
+
+.editor-shot figcaption {
+  margin-top: 12px;
+}
+
+.editor-specs {
+  display: grid;
+  margin: clamp(24px, 3vw, 36px) 0 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.editor-specs div {
+  padding: 20px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.editor-specs dt {
+  color: var(--gold);
+  font-size: var(--fs-fine);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.editor-specs dd {
+  margin: 10px 0 0;
+  color: var(--bone-dim);
+  font-size: var(--fs-fine);
+  line-height: 1.65;
+}
+
+@media (max-width: 1100px) {
+  .editor-specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .editor-feature {
+    padding: 22px;
+  }
+
+  .editor-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-shot {
+    margin-top: 24px;
+  }
+}
+/* ==========================================================================
+   Display face 鈥?placed last so it overrides every per-section heading rule.
+   Tiny RPG (blackletter pixel) covers Latin and digits; the subset dot-matrix
+   Song covers Chinese. Weight stays 400: synthetic bold turns both faces into
+   mush, so the hairline stroke declared with h1/h2/h3 does the emboldening.
+   ========================================================================== */
+
+.hero-copy h1,
+.section-heading h2,
+.project-heading h2,
+.journey-step h3,
+.principle-list h3,
+.learning-lenses h3,
+.talk-heading h3,
+.footer-title strong,
+.final-outcome strong,
+.feedback-cycle strong,
+.game-poster-copy > strong,
+.journey-number,
+.principle-index,
+.editor-head h3 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.06;
+}
+
+/* only the Latin/digit headings get the hairline: a stroke on the CJK
+   dot-matrix face closes up its counters */
+.hero-copy h1,
+.footer-title strong,
+.final-outcome strong,
+.journey-number,
+.principle-index,
+.game-poster-copy > strong {
+  -webkit-text-stroke: 0.016em currentColor;
+}
+
+.hero-copy h1 {
+  line-height: 0.86;
+}
+
+.footer-title strong {
+  line-height: 1.04;
+}
+

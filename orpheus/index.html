@@ -12,6 +12,8 @@
   <meta property="og:image" content="assets/cover.webp">
   <title>Orpheus / 俄耳甫斯 - Zhang Leyin</title>
   <link rel="preload" href="../assets/fonts/vergilia-16px-square.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/tiny-rpg-necro-romance-16px-square.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/changban-headings.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="orpheus.css">
 </head>
@@ -387,6 +389,65 @@
             </article>
           </li>
         </ol>
+
+        <div class="editor-feature" data-reveal>
+          <header class="editor-head">
+            <p class="section-code">THE TOOL / MIJING EDITOR</p>
+            <h3>这些场景不是手写的，是用一个编辑器“编”出来的。</h3>
+            <p class="editor-lead">
+              96 个场景、25 件物品、5 组对话树。如果每一处都去改代码，迭代会停在第二个版本。
+              所以我先写了一版可视化编辑器：场景、热点、像素块、对话、背包和全局 UI 在同一个界面里编辑，
+              改完直接导出游戏数据。
+            </p>
+            <a class="primary-action editor-cta" href="editor/index.html" target="_blank" rel="noreferrer">
+              <span>打开编辑器试用</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg>
+            </a>
+          </header>
+
+          <figure class="editor-shot">
+            <img src="assets/editor-scene.webp" alt="谜境编辑器正在编辑 Orpheus 的场景 38" loading="lazy">
+            <figcaption>
+              <span>FIG. 06</span>
+              场景 38：左侧是 96 个场景，画布上是热点、像素块与文字描述，右侧是当前场景的属性。
+            </figcaption>
+          </figure>
+
+          <dl class="editor-specs">
+            <div>
+              <dt>场景</dt>
+              <dd>拖拽排序、背景图或视频、循环播放，以及可选的数字密码门。</dd>
+            </div>
+            <div>
+              <dt>热点</dt>
+              <dd>矩形与圆形判定、旋转、隐藏热点、悬停光效，点击后跳到指定场景。</dd>
+            </div>
+            <div>
+              <dt>像素块</dt>
+              <dd>方向键、像素三角、字号与旋转，直接摆进画面当可点击标记。</dd>
+            </div>
+            <div>
+              <dt>对话</dt>
+              <dd>分支树、立绘缩放、逐句配音与音效、高亮词，以及节点上给予道具。</dd>
+            </div>
+            <div>
+              <dt>背包</dt>
+              <dd>物品、组合与消耗规则；打开背包不打断场景切换。</dd>
+            </div>
+            <div>
+              <dt>导出</dt>
+              <dd>JSON v7 一键导出，网页运行时读的就是这一份数据。</dd>
+            </div>
+          </dl>
+
+          <figure class="editor-shot editor-shot-wide">
+            <img src="assets/editor-dialogue.webp" alt="谜境编辑器的对话树编辑界面" loading="lazy">
+            <figcaption>
+              <span>FIG. 07</span>
+              对话树：5 组对话，每个节点可以设置说话人、逐句配音、高亮词与给予道具。
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
