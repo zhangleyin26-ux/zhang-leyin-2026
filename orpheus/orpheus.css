@@ -3069,7 +3069,7 @@ kbd {
   font-family: var(--font-title);
   font-weight: 400;
   letter-spacing: 0;
-  line-height: 1.06;
+  line-height: 1.14;
 }
 
 /* only the Latin/digit headings get the hairline: a stroke on the CJK
