@@ -344,6 +344,7 @@ ol {
 
 .case-brand {
   display: flex;
+  flex: 0 0 auto;
   min-width: 272px;
   align-items: center;
   gap: 14px;
@@ -380,8 +381,8 @@ ol {
 .brand-copy small {
   color: var(--muted);
   font-size: var(--fs-fine);
-  letter-spacing: 0.1em;
-  
+  letter-spacing: 0.08em;
+  white-space: nowrap;
 }
 
 .case-nav {
@@ -392,14 +393,15 @@ ol {
 .case-nav a {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 20px;
+  gap: 8px;
+  padding: 0 14px;
   border-right: 1px solid var(--line);
   color: var(--bone-dim);
   font-size: var(--fs-fine);
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
   transition: background-color 140ms ease, color 140ms ease;
 }
 
@@ -1823,6 +1825,17 @@ kbd {
 /* ==========================================================================
    Responsive
    ========================================================================== */
+
+@media (max-width: 1380px) {
+  .case-nav a {
+    padding: 0 12px;
+    gap: 0;
+  }
+
+  .case-nav a span {
+    display: none;
+  }
+}
 
 @media (max-width: 1240px) {
   .case-brand {

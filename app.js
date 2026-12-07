@@ -24,6 +24,8 @@ const projects = {
       primaryLabel: "Launch playable prototype",
       secondaryHref: "./orpheus/",
       secondaryLabel: "Open original case study",
+      editorHref: "./orpheus/editor/",
+      editorLabel: "Open the scene editor",
       notes: {
         gate:
           "Moon gate: a threshold that looks like an exit but first asks for an exchange.",
@@ -488,6 +490,14 @@ function playModuleMarkup(project) {
             <span>${play.secondaryLabel}</span>
             ${arrowIcon("right")}
           </a>
+          ${
+            play.editorHref
+              ? `<a class="prototype-secondary" href="${play.editorHref}" target="_blank" rel="noreferrer">
+            <span>${play.editorLabel}</span>
+            ${arrowIcon("right")}
+          </a>`
+              : ""
+          }
         </div>
       </div>
       <figure class="prototype-preview">

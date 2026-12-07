@@ -349,6 +349,7 @@
     "SCENE 38 / TITLE FRAME": "场景 38 / 标题画面",
     "Launch playable prototype": "启动可玩原型",
     "Open original case study": "打开原始案例页",
+    "Open the scene editor": "打开场景编辑器",
     "Moon gate: a threshold that looks like an exit but first asks for an exchange.":
       "月门：它看起来像出口，却首先要求一次交换。",
     "Lost chess piece: the object is not a key. It is one half of a sentence spoken by two rooms.":
