@@ -133,7 +133,131 @@
       "Demonstrate one pickup, one failed use and one successful combination to show how feedback changes understanding."
     ,
     "以月相谜题收束：最后的答案来自观察和排除，而不是记答案。":
-      "Close with the moon puzzle: the answer comes from observation and exclusion, not memorization."
+      "Close with the moon puzzle: the answer comes from observation and exclusion, not memorization.",
+    "进入死者的领域，找回死神遗失的棋子。这份案例不只展示结果， 也按“学到什么、怎么做、哪里失败、最后留下什么”讲清楚 Orpheus 的制作过程。":
+      "Descend into the realm of the dead and recover the chess pieces lost by Death. This case study shows more than the result: it follows what I learned, what I built, where feedback broke down and what remains in the final work.",
+    "从头阅读制作过程": "Read the full process",
+    "直接试玩最终作品": "Play the final build",
+    "学习 / 开发 / 反馈": "Learn / Build / Feedback",
+    "可玩网页原型": "Playable web prototype",
+    "学习与调研": "Learning and research",
+    "把神话、能动性和交互问题拆成可验证的设计条件。":
+      "Turn myth, player agency and interaction into testable design conditions.",
+    "项目开发": "Project development",
+    "从场景 38 到对话、道具、时间控制与网页运行时。":
+      "From Scene 38 to dialogue, inventory, time control and the web runtime.",
+    "反馈与修正": "Feedback and revision",
+    "用试玩记录定位“看不懂、走不动、听不见”的原因。":
+      "Use playtest notes to locate what players could not see, understand or hear.",
+    "最终作品": "Final work",
+    "进入完整试玩，并查看已经完成的范围与下一步。":
+      "Enter the playable build and review what is finished, what changed and what comes next.",
+    "先把神话翻译成规则，再把规则交给玩家验证。":
+      "Translate the myth into rules, then let players test those rules.",
+    "我最初只知道想做一次“下行”：玩家进入冥界，也必须面对回头的代价。 学习过程让我逐渐把文学母题、玩家能动性和网页技术拆成三类问题，再把它们合成同一条交互链。":
+      "I began with one image of descent: players enter the underworld and must face the cost of looking back. The learning process separated the literary motif, player agency and web technology into three kinds of questions, then joined them into one interaction chain.",
+    "从文本里找动作": "Find actions inside the text",
+    "阅读路易斯·格丽克、俄耳甫斯与欧律狄刻的回头禁忌、喀耳刻的变形和月相意象，再把它们对应到拾取、交换、识别与回退。":
+      "I read Louise Glück, the forbidden backward glance, Circe's transformations and lunar imagery, then mapped them to collection, exchange, recognition and retreat.",
+    "从主题里找玩家问题": "Turn theme into a player question",
+    "“死亡是不公平交换”最终被改写成玩家能回答的问题：为了回去，你愿意忘记什么？主题因此成为选择条件，而不是说明文字。":
+      "“Death is an unequal exchange” became a question the player can answer: what would you forget in order to return? Theme became a condition for choice, not explanatory copy.",
+    "从规则里找叙事": "Find narrative inside systems",
+    "圣杯、女巫之手、石剑和月片必须先彼此解释，组合才有意义。物品不是钥匙清单，而是一组可以被玩家读懂的句子。":
+      "The chalice, witch's hand, stone sword and moon shards must explain one another before they can combine. Objects are not a checklist of keys; they are sentences the player learns to read.",
+    "从技术里找体验": "Find experience inside technology",
+    "把原谜题 JSON、网页播放器、音频、对话树和编辑器分开理解，才能定位问题究竟来自数据、运行时还是玩家缺少反馈。":
+      "Separating puzzle JSON, the player runtime, audio, dialogue trees and the editor made it possible to locate whether a problem came from data, runtime or missing player feedback.",
+    "项目任务并不是把神话复述一遍，而是把“爱、交换与记忆”变成可以操作的规则。 主角替死神找回三枚棋子；每一间房都在追问：你愿意付出什么，又愿意相信谁给出的条件。":
+      "The task was not to retell the myth. It was to turn love, exchange and memory into operable rules. The protagonist recovers three pieces for Death; every room asks what the player will pay and which conditions they will trust.",
+    "月相谜题最初被设计成纯粹的规律题，后来加入了“血月不是月相”的排除条件。 这次修改让我学到：研究不是把资料塞进关卡，而是设计玩家必须先建立的判断方式。":
+      "The moon puzzle began as pure pattern matching. The exclusion rule that a blood moon is not a phase came later. That change taught me that research is not filling a level with references; it is designing the judgment a player must build first.",
+    "从一张场景图，走到一套能被玩家试错的系统。":
+      "From one scene image to a system players can test, fail and understand.",
+    "下面是六个关键开发阶段。顺序不是“先做画面、后补功能”， 而是内容源、运行方式、叙事条件与玩家反馈不断互相修正的过程。":
+      "These are six key development stages. The order was not images first and functions later; the content source, runtime, narrative conditions and player feedback kept correcting one another.",
+    "原谜题 JSON": "Original puzzle JSON",
+    "96 场景 / 25 物品": "96 scenes / 25 items",
+    "把编辑过的世界送进浏览器，也把入口收回到场景 38。":
+      "Deliver the edited world to the browser, then return the entrance to Scene 38.",
+    "开发后期，我做的不是“再增加一页介绍”，而是把原谜题数据、播放器、资源和导航整理成 可以独立运行的静态网页。每次加载都从场景 38 开始，避免旧存档把第一次试玩的人带到错误的位置。":
+      "In the final phase, I did not add another explanation page. I turned the puzzle data, player, assets and navigation into a standalone static site. Every load starts at Scene 38 so old saves cannot place a first-time player in the wrong place.",
+    "保持相对路径与独立资源目录，使网站可以部署在子路径下。":
+      "Keep relative paths and a self-contained asset directory so the site can deploy under a subpath.",
+    "把场景、物品、对白、视频和音量控制收进同一套网页运行时。":
+      "Bring scenes, items, dialogue, video and volume controls into one web runtime.",
+    "用真实试玩路径复核进入、切换、失败、组合与结束，而不是只检查代码。":
+      "Verify entry, transitions, failure, combination and endings through a real play path, not code inspection alone.",
+    "玩不懂、走不动、听不见，都是反馈没有完成。":
+      "If players cannot see, move or hear, the feedback is not complete.",
+    "我把每次试玩当成一次诊断：玩家看见了什么？以为会发生什么？ 系统实际做了什么？下一次操作时，他是否知道如何继续？ 下面这些问题也直接改变了我对“功能完成”的判断。":
+      "I treat every playtest as a diagnosis: what did the player see, what did they expect, what did the system actually do, and will they know how to continue? These questions changed what “feature complete” meant to me.",
+    "观察": "Observe",
+    "玩家先注意到什么？哪些提示被场景、界面或声音吞掉了？":
+      "What does the player notice first, and which cues are swallowed by the scene, interface or sound?",
+    "预期": "Expect",
+    "玩家以为这个物件、人物或选择会带来什么结果？":
+      "What does the player expect this object, character or choice to do?",
+    "行动": "Act",
+    "点击、拖拽、使用物品或选择对白之后，系统真正执行了什么？":
+      "After a click, drag, item use or dialogue choice, what does the system actually execute?",
+    "回应": "Respond",
+    "画面、声音、文本和状态是否让玩家理解了刚刚发生的事？":
+      "Do image, sound, text and state help the player understand what just happened?",
+    "反馈不是提示框，而是玩家行动后世界发生的可读变化。":
+      "Feedback is not a tooltip. It is the readable change the world makes after the player acts.",
+    "网页恢复旧进度，陌生人不知道从哪里开始 → 每次从场景 38 启动并清理编辑器状态 → 演示与第一次试玩路径稳定。":
+      "The page restored an old editor state, so a newcomer did not know where to begin → start from Scene 38 and clear editor state on every load → a stable first-run and presentation path.",
+    "深色场景中的发光感叹号几乎看不见 → 提高提示对比与出现位置 → 玩家能发现可以继续交互的地方。":
+      "The glowing exclamation mark disappeared into dark scenes → increase contrast and reposition the cue → players can find where interaction continues.",
+    "音频提取与自动播放许可导致音乐失效 → 修正资源编码与进入后的播放时机 → 玩家进入游戏后才听见环境声音。":
+      "Audio extraction and autoplay permissions made the music fail → correct resource encoding and play timing after entry → environmental sound begins only after the player enters.",
+    "打开背包时无法切换场景，操作被反复打断 → 让背包不阻断场景交互 → 查看物品与继续探索可以连续发生。":
+      "Opening the bag blocked scene changes and repeatedly interrupted play → keep the inventory non-blocking → players can inspect items and continue exploring as one flow.",
+    "用错道具时只有沉默，玩家不知道缺少什么 → 保留条件不足的结果文本并增加所需物提示 → 失败变成下一次尝试的信息。":
+      "Using the wrong item produced silence → preserve unmet-condition text and add a required-item hint → failure becomes information for the next attempt.",
+    "对白分支只能继续阅读，选择没有状态后果 → 允许分支跳转场景、给予物品或消耗物品 → 回答和道具共同改变路线。":
+      "Dialogue branches only continued reading, with no stateful consequence → allow branches to jump scenes, grant items or consume items → answers and objects change the route together.",
+    "单场景试验无法证明完整流程 → 扩展到 96 个场景、25 件物品与 5 组对话树 → 可以从入口一路走到月相谜题。":
+      "A single-scene test could not prove the full flow → expand to 96 scenes, 25 items and five dialogue trees → the build can run from the entrance to the moon puzzle.",
+    "原谜题运行时不能被网页直接理解 → 整理 JSON、播放器、资源和相对路径 → 最终作品可以部署到静态网站。":
+      "The original puzzle runtime could not be read directly by the browser → adapt JSON, player, assets and relative paths → the final work deploys as a static site.",
+    "第一次进入时，我知不知道要点哪里？":
+      "On first entry, do I know where to click?",
+    "热点、物品和人物是否足够可见，却又不破坏场景？":
+      "Are hotspots, items and characters visible without breaking the scene?",
+    "用错道具后，我是否知道下一步可以尝试什么？":
+      "After using the wrong item, do I know what to try next?",
+    "打开背包时，我能否继续切换场景而不被挡住？":
+      "Can I change scenes while the bag is open?",
+    "音乐、环境音和音效是否都能被玩家主动调整？":
+      "Can the player adjust music, ambience and sound effects?",
+    "一个对话选项是否真的改变了场景、物品或之后的路线？":
+      "Does a dialogue choice actually change a scene, item or later route?",
+    "这是案例的最终作品：一个可以从场景 38 进入的网页原型。 点击场景中的物件、人物与像素三角推进故事；声音会在你第一次进入试玩后开启。":
+      "This is the final work: a web prototype that begins at Scene 38. Click objects, characters and pixel triangles to advance. Audio begins after you enter the playable build.",
+    "个可进入场景，从标题画面一直连接到月相谜题与结尾。":
+      "scene entrances, from the title frame to the moon puzzle and ending.",
+    "件物品 / 组对话树，承担拾取、组合、分支和状态后果。":
+      "items / dialogue trees carrying collection, combination, branching and stateful consequences.",
+    "个更完整的短篇作品：补齐移动端输入、章节存档与失败引导。":
+      "more complete short work: mobile input, chapter saves and clearer failure guidance.",
+    "最后留下的不是一套功能，而是一套判断体验是否成立的标准。":
+      "What remains is not a feature list, but a standard for judging whether an experience works.",
+    "BNBU 课程项目 / 独立迭代 / 网页发布":
+      "BNBU course project / independent iteration / web release",
+    "如果重新开始，我会更早做完整的陌生人试玩，而不是等到系统堆到 96 个场景后才测试理解。 下一阶段我会补齐移动端输入、更明确的失败反馈和章节级存档， 把 Orpheus 从一段可进入的原型，发展成可以被没有讲解的玩家独立完成的短篇作品。":
+      "If I started again, I would run a complete first-time-player test much earlier, before building 96 scenes. Next I will add mobile input, clearer failure feedback and chapter saves, so Orpheus can become a short work that a stranger can complete without explanation.",
+    "一条适合课堂或答辩演示的观看路径":
+      "A four-minute path for a class or final presentation",
+    "先用“替死神找回棋子”说明交换关系，再把全片分成学习、开发、反馈与最终作品。":
+      "Begin with recovering chess pieces for Death, then frame the case as learning, development, feedback and final work.",
+    "展示一条研究如何落成规则：格丽克的诗、回头禁忌和“血月不是月相”。":
+      "Show how one line of research becomes a rule: Glück's poetry, the backward glance and the exclusion of a blood moon.",
+    "从场景 38 演示一次拾取、一次错误使用与一次成功组合，说明系统怎样回应玩家。":
+      "From Scene 38, demonstrate one pickup, one failed use and one successful combination to show how the system answers the player.",
+    "用月相谜题收束，并指出下一步：移动端、存档与更清楚的失败引导。":
+      "Close with the moon puzzle, then point to the next stage: mobile, saves and clearer failure guidance."
   };
 
   const labelCopy = {
@@ -149,11 +273,17 @@
     "Redshot 前进与倒放视觉试验": "Redshot forward and rewind study",
     "Orpheus 月相谜题房间": "Orpheus moon puzzle room",
     "Orpheus 可玩原型封面": "Orpheus playable prototype cover",
-    "Orpheus 可玩网页原型": "Orpheus playable web prototype"
+    "Orpheus 可玩网页原型": "Orpheus playable web prototype",
+    "案例阅读路径": "Case study reading path",
+    "学习过程的四条线索": "Four threads in the learning process",
+    "反馈循环": "Feedback loop",
+    "Orpheus 最终网页版本场景": "Final Orpheus web build scene",
+    "Orpheus 冥界月门与反馈测试场景": "Orpheus moon gate and feedback test scene"
   };
 
   const originals = new WeakMap();
   const languageButton = document.querySelector("[data-case-language]");
+  const languageStorageKey = "orpheus-language-v2";
   const normalize = (value) => value.replace(/\s+/g, " ").trim();
 
   const applyLanguage = (language) => {
@@ -222,14 +352,14 @@
 
   let currentLanguage = "en";
   try {
-    currentLanguage = localStorage.getItem("orpheus-language") || "en";
+    currentLanguage = localStorage.getItem(languageStorageKey) || "zh";
   } catch {}
   applyLanguage(currentLanguage);
 
   languageButton?.addEventListener("click", () => {
     currentLanguage = currentLanguage === "en" ? "zh" : "en";
     try {
-      localStorage.setItem("orpheus-language", currentLanguage);
+      localStorage.setItem(languageStorageKey, currentLanguage);
     } catch {}
     applyLanguage(currentLanguage);
   });

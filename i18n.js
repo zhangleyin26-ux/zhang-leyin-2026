@@ -322,6 +322,8 @@
     "PROJECT 05 / MYTH · MEMORY · EXCHANGE": "项目 05 / 神话 · 记忆 · 交换",
     "Enter the underworld, recover the chess pieces lost by Death and decide what you are willing to forget.":
       "进入冥界，找回死神遗失的棋子，并决定你愿意忘记什么。",
+    "Enter the underworld, recover the chess pieces lost by Death, then follow the full case from learning and iteration to feedback and the final web build.":
+      "进入冥界，找回死神遗失的棋子；再沿着学习、迭代、反馈与最终网页构建，读完整个案例。",
     "10-20 min": "10-20 分钟",
     "Web / HTML": "Web / HTML",
     "Featured": "精选",
