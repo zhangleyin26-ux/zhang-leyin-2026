@@ -163,7 +163,8 @@
     "物品、组合与消耗规则；打开背包不打断场景切换。": "Items, combinations and consumption rules; the bag stays open across scene changes.",
     "导出": "Export",
     "JSON v7 一键导出，网页运行时读的就是这一份数据。": "One-click export to JSON v7 — the same file the web runtime reads.",
-    "对话树：5 组对话，每个节点可以设置说话人、逐句配音、高亮词与给予道具。": "Dialogue trees: five conversations, each node carrying a speaker, per-line audio, highlighted words and granted items."
+    "对话树：5 组对话，每个节点可以设置说话人、逐句配音、高亮词与给予道具。": "Dialogue trees: five conversations, each node carrying a speaker, per-line audio, highlighted words and granted items.",
+    "96 个场景、25 件物品、5 组对话树。如果每一处都去改代码，迭代会停在第二个版本。 所以我先写了一版可视化编辑器：场景、热点、像素块、对话、背包和全局 UI 在同一个界面里编辑， 改完直接导出游戏数据。打开下面的编辑器，载入的就是这个项目本身。": "96 scenes, 25 items, five dialogue trees. Editing every one of them in code would have stopped the project at its second pass. So I built a visual editor first: scenes, hotspots, pixel blocks, dialogue, inventory and global UI in one place, exporting game data directly. Open the editor below and it loads this very project."
   };
 
   const labelCopy = {
