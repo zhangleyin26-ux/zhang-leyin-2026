@@ -70,6 +70,43 @@
     });
   }
 
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = () => resolve(true);
+      script.onerror = () => reject(new Error("script " + src + " failed"));
+      document.head.appendChild(script);
+    });
+  }
+
+  // Prefers the fetchable JSON (works over http and keeps returning visitors
+  // from downloading anything). When the page is opened straight from disk the
+  // browser blocks that fetch, so fall back to a script that carries the same
+  // project as a global.
+  async function loadProjectText() {
+    if (window.ORPHEUS_PROJECT) {
+      return typeof window.ORPHEUS_PROJECT === "string"
+        ? window.ORPHEUS_PROJECT
+        : JSON.stringify(window.ORPHEUS_PROJECT);
+    }
+
+    try {
+      const response = await fetch(SOURCE, { cache: "force-cache" });
+      if (response.ok) return await response.text();
+    } catch (error) {
+      console.warn("[orpheus] fetch blocked, trying the bundled script", error);
+    }
+
+    await loadScript("./orpheus-project.js");
+    if (window.ORPHEUS_PROJECT) {
+      return typeof window.ORPHEUS_PROJECT === "string"
+        ? window.ORPHEUS_PROJECT
+        : JSON.stringify(window.ORPHEUS_PROJECT);
+    }
+    throw new Error("project data unavailable");
+  }
+
   async function seed() {
     if (localStorage.getItem(FLAG) === "1") return;
 
@@ -83,9 +120,7 @@
 
     toast("正在载入 Orpheus 项目…");
     try {
-      const response = await fetch(SOURCE, { cache: "force-cache" });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const text = await response.text();
+      const text = await loadProjectText();
 
       const input = document.querySelector("#projectFileInput");
       if (!input) throw new Error("project input missing");
@@ -117,8 +152,8 @@
       dropToast(2600);
     } catch (error) {
       console.warn("[orpheus] could not seed the editor", error);
-      toast("示例项目载入失败，可从「导入」手动载入 orpheus-project.json");
-      dropToast(4200);
+      toast("示例项目未自动载入，可点「导入」选择 orpheus-project.json");
+      dropToast(5200);
     }
   }
 
